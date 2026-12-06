@@ -199,9 +199,10 @@ const PR=[['Under $25',0,25],['$25 to $50',25,50],['$50 to $100',50,100],['$100 
 const nF=()=>(F.min!==''||F.max!==''?1:0)+(F.rating?1:0)+(F.prime?1:0)+(F.deal?1:0)+F.br.length;
 const baseL=()=>{const q=Q.toLowerCase();return ALL().filter(p=>(CAT=='All'||p.c==CAT)&&(p.b+' '+p.n+' '+p.c).toLowerCase().includes(q))};
 const filt=L=>L.filter(p=>(F.min===''||p.p>=+F.min)&&(F.max===''||p.p<=+F.max)&&+p.r>=F.rating&&(!F.prime||p.pr)&&(!F.deal||p.off>0)&&(!F.br.length||F.br.includes(p.b)));
-/* Featured order changes every 15 minutes (same for every visitor), without touching products.json */
+/* Featured order changes on every refresh, and every 15 minutes while the page stays open */
+const SEED=Math.floor(Math.random()*2147483647);
 const slot=()=>Math.floor(Date.now()/9e5);
-const rk=p=>{let h=Math.imul((p.id+1)^Math.imul(slot(),0x9E3779B1),0x85EBCA6B);h^=h>>>13;h=Math.imul(h,0xC2B2AE35);return(h^(h>>>16))>>>0};
+const rk=p=>{let h=Math.imul((p.id+1)^Math.imul(SEED+slot(),0x9E3779B1),0x85EBCA6B);h^=h>>>13;h=Math.imul(h,0xC2B2AE35);return(h^(h>>>16))>>>0};
 let LAST=slot();
 setInterval(()=>{if(slot()!=LAST&&VIEW=='shop'&&F.page==1&&scrollY<200){LAST=slot();go('shop')}},30000);
 function sortL(L){const a=[...L];if(F.sort=='feat'&&!Q)a.sort((x,y)=>rk(x)-rk(y));else if(F.sort=='lh')a.sort((x,y)=>x.p-y.p);else if(F.sort=='hl')a.sort((x,y)=>y.p-x.p);else if(F.sort=='rev')a.sort((x,y)=>y.r-x.r||y.rv-x.rv);else if(F.sort=='new')a.sort((x,y)=>y.id-x.id);return a}
@@ -216,7 +217,7 @@ let BL=[];
 function shop(){const B=baseL(),bs={};B.forEach(p=>bs[p.b]=(bs[p.b]||0)+1);F.br=F.br.filter(b=>bs[b]);
  BL=Object.keys(bs).sort((x,y)=>F.br.includes(y)-F.br.includes(x)||bs[y]-bs[x]||x.localeCompare(y)).slice(0,40);
  const R=sortL(filt(B)),tot=R.length,pages=Math.max(1,Math.ceil(tot/PER));if(F.page>pages)F.page=pages;
- const L=R.slice((F.page-1)*PER,F.page*PER),q=Q.toLowerCase(),nf=nF(),home=CAT=='All'&&!q&&!nf&&F.page==1&&F.sort=='feat',cs=CATS().slice(1,5);
+ const L=R.slice((F.page-1)*PER,F.page*PER),q=Q.toLowerCase(),nf=nF(),home=CAT=='All'&&!q&&!nf&&F.page==1&&F.sort=='feat',cs=CATS().slice(1).map((c,i)=>[rk({id:2e5+i}),c]).sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]);
  const fl=`<aside class="fl" id="fl"><div class="flh"><b style="font-size:16px">${T('Filters')}</b><span><span class="lk" onclick="clrF()">${nf?T('Clear all')+' ('+nf+')':''}</span> <button class="x2" onclick="$('#fl').classList.remove('on')">${T('Done')}</button></span></div>
  <h4>${T('Category')}</h4>${CATS().map((c,i)=>`<div class="lk ${c==CAT?'sel':''}" onclick="setCat(${i})">${esc(cl(c))}</div>`).join('')}
  <h4>${T('Customer Reviews')}</h4>${[4,3,2,1].map(r=>`<div class="lk ${F.rating==r?'sel':''}" onclick="setF('rating',${F.rating==r?0:r})"><span class="st">${stars(r)}</span> ${T('& Up')}</div>`).join('')}
