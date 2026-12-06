@@ -263,7 +263,7 @@ async function sendCS(t){t=(t||'').trim();if(!t||wait)return;ga('chat_message');
 /* ---- Step 5: deals, recommendations, coupon, tracking ---- */
 const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/day),mins=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* Deal of the Day: random on every load, rotates every 60 s without a refresh */
-const DEAL_MS=6e4;let DEAL=null;
+const DEAL_MS=8e3;let DEAL=null;
 function dealPick(){const L=ALL().filter(p=>p.off>=15);if(!L.length)return null;
  if(!DEAL||Date.now()-DEAL.t0>=DEAL_MS){const prev=DEAL&&DEAL.m,pool=L.length>1?L.filter(p=>p!=prev):L,m=pool[Math.floor(Math.random()*pool.length)],more=L.filter(p=>p!=m).map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]);DEAL={m,more,t0:Date.now()}}
  return DEAL}
