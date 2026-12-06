@@ -1,6 +1,7 @@
 /* PONG · Cloudflare Worker for PongMart (text only, via Pollinations)
    GET  /          -> status
    POST /products  -> {category, count, lang, exclude[]}  => {products:[{b,n,c,p,q,d[]}]}
+   POST /bulk      -> {category, batches(1-6), count(1-16), lang, exclude[]} => {products:[...]}  (many unique products in one call)
    POST /reviews   -> {title, lang}                        => {reviews:[{name,stars,title,text}]}
    POST /chat      -> {messages[{role,content}], context, lang} => {reply}  (simulated customer service agent)
    Optional secret: POLLINATIONS_KEY */
@@ -39,15 +40,32 @@ function parse(s, open, close) {
 }
 const str = (v, n) => String(v ?? "").slice(0, n);
 
+const FOCI = ["budget everyday items", "premium / high-end items", "gifts and gadgets", "popular best-sellers", "niche and specialty items", "items for beginners", "items for professionals", "compact / travel-friendly items"];
+async function gen(cat, n, lang, exclude, focus, env) {
+  const ex = exclude.map(x => str(x, 50)).join("; ");
+  const out = await ask([
+    { role: "system", content: "You generate realistic e-commerce catalog data. Reply with ONLY a valid JSON array. No markdown, no commentary." },
+    { role: "user", content: `Create ${n} different, realistic products for the category "${cat}" of an online marketplace${focus ? `, focusing on: ${focus}` : ""}. Invent fictional brand names (never real brands). Each item: {"b": brand, "n": product title with key specs (max 90 chars), "c": "${cat}", "p": price in USD as number, "q": 2-4 word generic ENGLISH search term likely to match a real photo of this kind of product on Wikimedia Commons (no brand names), "d": [3 short feature bullets]}. Text language: ${lang}. Do not repeat: ${ex || "none"}.` }
+  ], env);
+  return parse(out, "[", "]").slice(0, n).map(x => ({ b: str(x.b, 30), n: str(x.n, 100), c: cat, p: Math.max(1, +x.p || 19.99), q: str(x.q, 60), d: (Array.isArray(x.d) ? x.d : []).slice(0, 4).map(y => str(y, 120)) })).filter(x => x.n && x.q);
+}
 async function products(b, env) {
   const cat = str(b.category || "Electronics", 40), n = Math.min(Math.max(+b.count || 10, 1), 16);
   const lang = b.lang === "es" ? "Spanish" : "English";
-  const ex = (Array.isArray(b.exclude) ? b.exclude : []).slice(0, 60).map(x => str(x, 50)).join("; ");
-  const out = await ask([
-    { role: "system", content: "You generate realistic e-commerce catalog data. Reply with ONLY a valid JSON array. No markdown, no commentary." },
-    { role: "user", content: `Create ${n} different, realistic products for the category "${cat}" of an online marketplace. Invent fictional brand names (never real brands). Each item: {"b": brand, "n": product title with key specs (max 90 chars), "c": "${cat}", "p": price in USD as number, "q": 2-4 word generic ENGLISH search term likely to match a real photo of this kind of product on Wikimedia Commons (no brand names), "d": [3 short feature bullets]}. Text language: ${lang}. Do not repeat: ${ex || "none"}.` }
-  ], env);
-  const list = parse(out, "[", "]").slice(0, n).map(x => ({ b: str(x.b, 30), n: str(x.n, 100), c: cat, p: Math.max(1, +x.p || 19.99), q: str(x.q, 60), d: (Array.isArray(x.d) ? x.d : []).slice(0, 4).map(y => str(y, 120)) })).filter(x => x.n && x.q);
+  const ex = (Array.isArray(b.exclude) ? b.exclude : []).slice(0, 60);
+  return json({ products: await gen(cat, n, lang, ex, "", env) });
+}
+/* Bulk: runs several differently-focused batches in parallel and de-duplicates them. Max 6 batches x 16 = 96 per call
+   (kept low because Workers limit the number of outbound requests per call). */
+async function bulk(b, env) {
+  const cat = str(b.category || "Electronics", 40), n = Math.min(Math.max(+b.count || 16, 1), 16), batches = Math.min(Math.max(+b.batches || 4, 1), 6);
+  const lang = b.lang === "es" ? "Spanish" : "English";
+  const ex = (Array.isArray(b.exclude) ? b.exclude : []).slice(-100);
+  const start = Math.floor(Math.random() * FOCI.length);
+  const res = await Promise.allSettled(Array.from({ length: batches }, (_, i) => gen(cat, n, lang, ex, FOCI[(start + i) % FOCI.length], env)));
+  const seen = new Set(ex.map(x => String(x).toLowerCase())), list = [];
+  for (const r of res) if (r.status === "fulfilled") for (const x of r.value) { const k = x.n.toLowerCase(); if (!seen.has(k)) { seen.add(k); list.push(x); } }
+  if (!list.length) throw new Error(res.find(r => r.status === "rejected")?.reason?.message || "No products generated");
   return json({ products: list });
 }
 async function reviews(b, env) {
@@ -74,10 +92,11 @@ export default {
     const u = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
-      if (req.method === "GET" && u.pathname === "/") return json({ success: true, service: "PongMart Worker", ai: "Pollinations (text)", endpoints: ["POST /products", "POST /reviews", "POST /chat"], secretConfigured: Boolean(env.POLLINATIONS_KEY) });
+      if (req.method === "GET" && u.pathname === "/") return json({ success: true, service: "PongMart Worker", ai: "Pollinations (text)", endpoints: ["POST /products", "POST /bulk", "POST /reviews", "POST /chat"], secretConfigured: Boolean(env.POLLINATIONS_KEY) });
       if (req.method === "POST") {
         let b; try { b = await req.json(); } catch { return json({ error: { message: "Invalid JSON" } }, 400); }
         if (u.pathname === "/products") return await products(b, env);
+        if (u.pathname === "/bulk") return await bulk(b, env);
         if (u.pathname === "/reviews") return await reviews(b, env);
         if (u.pathname === "/chat") return await chat(b, env);
       }

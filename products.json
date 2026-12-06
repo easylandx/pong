@@ -1,0 +1,392 @@
+{
+ "version": 1,
+ "products": [
+  {
+   "id": 0,
+   "b": "Aurex",
+   "n": "Wireless Over-Ear Headphones, Noise Cancelling, 40H Battery",
+   "c": "Electronics",
+   "p": 79.99,
+   "q": "over-ear headphones",
+   "img": ""
+  },
+  {
+   "id": 1,
+   "b": "Lumio",
+   "n": "Mechanical Gaming Keyboard, RGB Backlit, Brown Switches",
+   "c": "Electronics",
+   "p": 59.99,
+   "q": "mechanical keyboard",
+   "img": ""
+  },
+  {
+   "id": 2,
+   "b": "Pixelon",
+   "n": "Mirrorless Camera 24MP with 18-55mm Lens Kit",
+   "c": "Electronics",
+   "p": 649,
+   "q": "mirrorless camera",
+   "img": ""
+  },
+  {
+   "id": 3,
+   "b": "Novabyte",
+   "n": "15.6\" Laptop, 16GB RAM, 512GB SSD",
+   "c": "Electronics",
+   "p": 549,
+   "q": "laptop computer",
+   "img": ""
+  },
+  {
+   "id": 4,
+   "b": "Tonic",
+   "n": "Portable Bluetooth Speaker, Waterproof",
+   "c": "Electronics",
+   "p": 34.99,
+   "q": "bluetooth speaker",
+   "img": ""
+  },
+  {
+   "id": 5,
+   "b": "Zephyr",
+   "n": "Foldable Camera Drone with 4K Video",
+   "c": "Electronics",
+   "p": 199,
+   "q": "quadcopter drone",
+   "img": ""
+  },
+  {
+   "id": 6,
+   "b": "Pulse",
+   "n": "Fitness Smartwatch with Heart Rate Monitor",
+   "c": "Electronics",
+   "p": 89,
+   "q": "smartwatch",
+   "img": ""
+  },
+  {
+   "id": 7,
+   "b": "Orbix",
+   "n": "10.9\" Tablet 128GB Wi-Fi",
+   "c": "Electronics",
+   "p": 329,
+   "q": "tablet computer",
+   "img": ""
+  },
+  {
+   "id": 8,
+   "b": "Volt",
+   "n": "20000mAh Power Bank, Fast Charging",
+   "c": "Electronics",
+   "p": 27.99,
+   "q": "power bank",
+   "img": ""
+  },
+  {
+   "id": 9,
+   "b": "Gamefox",
+   "n": "Wireless Game Controller",
+   "c": "Electronics",
+   "p": 49.99,
+   "q": "game controller",
+   "img": ""
+  },
+  {
+   "id": 10,
+   "b": "Brewmaster",
+   "n": "Espresso Machine with Milk Frother",
+   "c": "Home & Kitchen",
+   "p": 189,
+   "q": "espresso machine",
+   "img": ""
+  },
+  {
+   "id": 11,
+   "b": "Hearth",
+   "n": "Cast Iron Skillet, 12-Inch Pre-Seasoned",
+   "c": "Home & Kitchen",
+   "p": 29.99,
+   "q": "cast iron skillet",
+   "img": ""
+  },
+  {
+   "id": 12,
+   "b": "Whiskly",
+   "n": "Stand Mixer, 5.5 Qt, 10 Speeds",
+   "c": "Home & Kitchen",
+   "p": 219,
+   "q": "stand mixer",
+   "img": ""
+  },
+  {
+   "id": 13,
+   "b": "Purelo",
+   "n": "Electric Glass Kettle 1.7L",
+   "c": "Home & Kitchen",
+   "p": 32.99,
+   "q": "electric kettle",
+   "img": ""
+  },
+  {
+   "id": 14,
+   "b": "Nordic Nest",
+   "n": "Adjustable LED Table Lamp, Wood Base",
+   "c": "Home & Kitchen",
+   "p": 39.99,
+   "q": "desk lamp",
+   "img": ""
+  },
+  {
+   "id": 15,
+   "b": "Cleanwave",
+   "n": "Cordless Stick Vacuum Cleaner",
+   "c": "Home & Kitchen",
+   "p": 149,
+   "q": "vacuum cleaner",
+   "img": ""
+  },
+  {
+   "id": 16,
+   "b": "Terra",
+   "n": "Ceramic Coffee Mug Set of 4",
+   "c": "Home & Kitchen",
+   "p": 24.99,
+   "q": "coffee mug",
+   "img": ""
+  },
+  {
+   "id": 17,
+   "b": "Verdi",
+   "n": "Monstera Plant in Ceramic Pot",
+   "c": "Home & Kitchen",
+   "p": 34,
+   "q": "monstera houseplant",
+   "img": ""
+  },
+  {
+   "id": 18,
+   "b": "Slice",
+   "n": "Chef's Knife, 8-Inch Stainless Steel",
+   "c": "Home & Kitchen",
+   "p": 44.99,
+   "q": "chef's knife",
+   "img": ""
+  },
+  {
+   "id": 19,
+   "b": "Blendra",
+   "n": "Countertop Blender, 1200W",
+   "c": "Home & Kitchen",
+   "p": 69.99,
+   "q": "blender",
+   "img": ""
+  },
+  {
+   "id": 20,
+   "b": "Stride",
+   "n": "Men's Lightweight Running Shoes",
+   "c": "Fashion",
+   "p": 64.95,
+   "q": "running shoes",
+   "img": ""
+  },
+  {
+   "id": 21,
+   "b": "Denimo",
+   "n": "Women's High-Waist Straight Jeans",
+   "c": "Fashion",
+   "p": 49.5,
+   "q": "blue jeans",
+   "img": ""
+  },
+  {
+   "id": 22,
+   "b": "Cozy Co.",
+   "n": "Unisex Fleece Pullover Hoodie",
+   "c": "Fashion",
+   "p": 36.99,
+   "q": "hoodie",
+   "img": ""
+  },
+  {
+   "id": 23,
+   "b": "Ray-Lite",
+   "n": "Polarized Aviator Sunglasses",
+   "c": "Fashion",
+   "p": 18.99,
+   "q": "aviator sunglasses",
+   "img": ""
+  },
+  {
+   "id": 24,
+   "b": "Saddle & Co",
+   "n": "Genuine Leather Bifold Wallet",
+   "c": "Fashion",
+   "p": 25.99,
+   "q": "leather wallet",
+   "img": ""
+  },
+  {
+   "id": 25,
+   "b": "Trailmate",
+   "n": "Water-Resistant Backpack, 30L",
+   "c": "Fashion",
+   "p": 42.99,
+   "q": "backpack",
+   "img": ""
+  },
+  {
+   "id": 26,
+   "b": "Chrono",
+   "n": "Men's Analog Quartz Wristwatch",
+   "c": "Fashion",
+   "p": 79,
+   "q": "wristwatch",
+   "img": ""
+  },
+  {
+   "id": 27,
+   "b": "Summit",
+   "n": "4-Person Camping Tent",
+   "c": "Sports & Outdoors",
+   "p": 129,
+   "q": "camping tent",
+   "img": ""
+  },
+  {
+   "id": 28,
+   "b": "Ironcore",
+   "n": "Adjustable Dumbbell Set",
+   "c": "Sports & Outdoors",
+   "p": 149,
+   "q": "dumbbell",
+   "img": ""
+  },
+  {
+   "id": 29,
+   "b": "Zenflex",
+   "n": "Non-Slip Yoga Mat 6mm",
+   "c": "Sports & Outdoors",
+   "p": 24.99,
+   "q": "yoga mat",
+   "img": ""
+  },
+  {
+   "id": 30,
+   "b": "Velo",
+   "n": "Mountain Bike 21-Speed",
+   "c": "Sports & Outdoors",
+   "p": 289,
+   "q": "mountain bike",
+   "img": ""
+  },
+  {
+   "id": 31,
+   "b": "Kickoff",
+   "n": "Official Size Soccer Ball",
+   "c": "Sports & Outdoors",
+   "p": 19.99,
+   "q": "football ball",
+   "img": ""
+  },
+  {
+   "id": 32,
+   "b": "Hydra",
+   "n": "Insulated Steel Water Bottle 32oz",
+   "c": "Sports & Outdoors",
+   "p": 21.99,
+   "q": "water bottle",
+   "img": ""
+  },
+  {
+   "id": 33,
+   "b": "BrickWorld",
+   "n": "Building Bricks Set, 1000 Pieces",
+   "c": "Toys & Games",
+   "p": 39.99,
+   "q": "lego bricks",
+   "img": ""
+  },
+  {
+   "id": 34,
+   "b": "Cuddlez",
+   "n": "Plush Teddy Bear, 24 inch",
+   "c": "Toys & Games",
+   "p": 22.99,
+   "q": "teddy bear",
+   "img": ""
+  },
+  {
+   "id": 35,
+   "b": "Strategia",
+   "n": "Classic Strategy Board Game",
+   "c": "Toys & Games",
+   "p": 29.99,
+   "q": "board game",
+   "img": ""
+  },
+  {
+   "id": 36,
+   "b": "Chessmate",
+   "n": "Wooden Chess Set",
+   "c": "Toys & Games",
+   "p": 34.99,
+   "q": "chess set",
+   "img": ""
+  },
+  {
+   "id": 37,
+   "b": "Whiskers",
+   "n": "Multi-Level Cat Tree Tower",
+   "c": "Pets",
+   "p": 59.99,
+   "q": "cat tree",
+   "img": ""
+  },
+  {
+   "id": 38,
+   "b": "Pawfect",
+   "n": "Rope Chew Toys for Dogs, 5-Pack",
+   "c": "Pets",
+   "p": 12.99,
+   "q": "dog toy rope",
+   "img": ""
+  },
+  {
+   "id": 39,
+   "b": "Glowa",
+   "n": "Matte Lipstick Set",
+   "c": "Beauty",
+   "p": 15.99,
+   "q": "lipstick",
+   "img": ""
+  },
+  {
+   "id": 40,
+   "b": "Essence",
+   "n": "Eau de Parfum, 50 ml",
+   "c": "Beauty",
+   "p": 54,
+   "q": "perfume bottle",
+   "img": ""
+  },
+  {
+   "id": 41,
+   "b": "Strumline",
+   "n": "Acoustic Guitar Beginner Pack",
+   "c": "Music",
+   "p": 119,
+   "q": "acoustic guitar",
+   "img": ""
+  },
+  {
+   "id": 42,
+   "b": "Pageturner",
+   "n": "Hardcover Dotted Notebook Journal",
+   "c": "Books & Office",
+   "p": 14.99,
+   "q": "notebook journal",
+   "img": ""
+  }
+ ]
+}

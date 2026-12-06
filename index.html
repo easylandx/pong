@@ -81,52 +81,12 @@ main{max-width:1500px;margin:0 auto;padding:0 var(--m) 50px}
 /* Paste your Cloudflare worker URL (from pong-worker.js) here, e.g. "https://pong.YOURNAME.workers.dev" */
 const WORKER="https://pong.paniaguai.workers.dev";
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* Catalog: brand|title|category|price|wikimedia search term  (add lines freely, or use the AI button) */
-const D=`Aurex|Wireless Over-Ear Headphones, Noise Cancelling, 40H Battery|Electronics|79.99|over-ear headphones
-Lumio|Mechanical Gaming Keyboard, RGB Backlit, Brown Switches|Electronics|59.99|mechanical keyboard
-Pixelon|Mirrorless Camera 24MP with 18-55mm Lens Kit|Electronics|649|mirrorless camera
-Novabyte|15.6" Laptop, 16GB RAM, 512GB SSD|Electronics|549|laptop computer
-Tonic|Portable Bluetooth Speaker, Waterproof|Electronics|34.99|bluetooth speaker
-Zephyr|Foldable Camera Drone with 4K Video|Electronics|199|quadcopter drone
-Pulse|Fitness Smartwatch with Heart Rate Monitor|Electronics|89|smartwatch
-Orbix|10.9" Tablet 128GB Wi-Fi|Electronics|329|tablet computer
-Volt|20000mAh Power Bank, Fast Charging|Electronics|27.99|power bank
-Gamefox|Wireless Game Controller|Electronics|49.99|game controller
-Brewmaster|Espresso Machine with Milk Frother|Home & Kitchen|189|espresso machine
-Hearth|Cast Iron Skillet, 12-Inch Pre-Seasoned|Home & Kitchen|29.99|cast iron skillet
-Whiskly|Stand Mixer, 5.5 Qt, 10 Speeds|Home & Kitchen|219|stand mixer
-Purelo|Electric Glass Kettle 1.7L|Home & Kitchen|32.99|electric kettle
-Nordic Nest|Adjustable LED Table Lamp, Wood Base|Home & Kitchen|39.99|desk lamp
-Cleanwave|Cordless Stick Vacuum Cleaner|Home & Kitchen|149|vacuum cleaner
-Terra|Ceramic Coffee Mug Set of 4|Home & Kitchen|24.99|coffee mug
-Verdi|Monstera Plant in Ceramic Pot|Home & Kitchen|34|monstera houseplant
-Slice|Chef's Knife, 8-Inch Stainless Steel|Home & Kitchen|44.99|chef's knife
-Blendra|Countertop Blender, 1200W|Home & Kitchen|69.99|blender
-Stride|Men's Lightweight Running Shoes|Fashion|64.95|running shoes
-Denimo|Women's High-Waist Straight Jeans|Fashion|49.5|blue jeans
-Cozy Co.|Unisex Fleece Pullover Hoodie|Fashion|36.99|hoodie
-Ray-Lite|Polarized Aviator Sunglasses|Fashion|18.99|aviator sunglasses
-Saddle & Co|Genuine Leather Bifold Wallet|Fashion|25.99|leather wallet
-Trailmate|Water-Resistant Backpack, 30L|Fashion|42.99|backpack
-Chrono|Men's Analog Quartz Wristwatch|Fashion|79|wristwatch
-Summit|4-Person Camping Tent|Sports & Outdoors|129|camping tent
-Ironcore|Adjustable Dumbbell Set|Sports & Outdoors|149|dumbbell
-Zenflex|Non-Slip Yoga Mat 6mm|Sports & Outdoors|24.99|yoga mat
-Velo|Mountain Bike 21-Speed|Sports & Outdoors|289|mountain bike
-Kickoff|Official Size Soccer Ball|Sports & Outdoors|19.99|football ball
-Hydra|Insulated Steel Water Bottle 32oz|Sports & Outdoors|21.99|water bottle
-BrickWorld|Building Bricks Set, 1000 Pieces|Toys & Games|39.99|lego bricks
-Cuddlez|Plush Teddy Bear, 24 inch|Toys & Games|22.99|teddy bear
-Strategia|Classic Strategy Board Game|Toys & Games|29.99|board game
-Chessmate|Wooden Chess Set|Toys & Games|34.99|chess set
-Whiskers|Multi-Level Cat Tree Tower|Pets|59.99|cat tree
-Pawfect|Rope Chew Toys for Dogs, 5-Pack|Pets|12.99|dog toy rope
-Glowa|Matte Lipstick Set|Beauty|15.99|lipstick
-Essence|Eau de Parfum, 50 ml|Beauty|54|perfume bottle
-Strumline|Acoustic Guitar Beginner Pack|Music|119|acoustic guitar
-Pageturner|Hardcover Dotted Notebook Journal|Books & Office|14.99|notebook journal`;
-const mk=(id,b,n,c,p,q,d)=>{const off=[0,0,10,15,20,25][id*7%6];return{id,b,n,c,p:+p,q,d,off,was:off?Math.round(p/(1-off/100))-.01:0,r:(3.9+(id*7%11)/10).toFixed(1),rv:120+id*2371%14000,bt:[50,100,200,500,1000][id%5]}};
-const P=D.split('\n').map((l,i)=>{const[b,n,c,p,q]=l.split('|');return mk(i,b,n,c,p,q)});
+const mk=(id,b,n,c,p,q,d,img)=>{const off=[0,0,10,15,20,25][id*7%6];return{id,b,n,c,p:+p,q,d,img,off,was:off?Math.round(p/(1-off/100))-.01:0,r:(3.9+(id*7%11)/10).toFixed(1),rv:120+id*2371%14000,bt:[50,100,200,500,1000][id%5]}};
+let P=[];
+/* Catalog lives in products.json (edit that file, not this one). Cached in the browser so it also works offline. */
+async function loadCatalog(){let j=null;try{const r=await fetch('products.json?v='+Math.floor(Date.now()/36e5),{cache:'no-cache'});if(r.ok){j=await r.json();put('pmcat',j)}}catch(e){}
+ if(!j)j=load('pmcat',null);if(!j){$('#main').innerHTML='<div class="pnl"><h2>Catalog not found</h2>Put <b>products.json</b> next to index.html (and open the page from a web server, not file://).</div>';return false}
+ P=j.products.map((x,i)=>mk(i,x.b,x.n,x.c,x.p,x.q,x.d,x.img));const have=new Set(P.map(p=>p.n));S.extra=S.extra.filter(p=>!have.has(p.n));return true}
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const now=Date.now(),day=864e5;
 let S=load('pm1',{cart:{},ai:0,pi:0,extra:[],rvs:{},addrs:[{n:'Alex Imaginary',s:'42 Unicorn Lane, Apt 9',c:'Dreamville, 00001, Fantasia'},{n:'Sam Sprinkles',s:'7 Rainbow Road',c:'Cloud City, 12345, Fantasia'}],
@@ -143,8 +103,8 @@ function getImg(q){return new Promise(r=>{if(IC[q])return r(IC[q]);qu.push({q,r}
 function pump(){while(busy<4&&qu.length){const j=qu.shift();busy++;wiki(j.q).then(u=>{if(u){IC[j.q]=u;put('pmimg',IC)}j.r(u)}).finally(()=>{busy--;pump()})}}
 async function wiki(q){try{const j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=500&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
  const g=Object.values(j.query.pages).sort((a,b)=>a.index-b.index).find(p=>{const i=p.imageinfo?.[0];return i&&i.mime=='image/jpeg'&&i.width>=500&&i.height>=350&&i.thumburl});return g?g.imageinfo[0].thumburl:null}catch(e){return null}}
-function hydrate(){document.querySelectorAll('[data-q]:not([data-d])').forEach(el=>{el.dataset.d=1;getImg(el.dataset.q).then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})})}
-const im=(p,c='im',x='')=>`<div class="${c}" data-q="${esc(p.q)}" ${x}></div>`;
+function hydrate(){document.querySelectorAll('[data-q]:not([data-d])').forEach(el=>{el.dataset.d=1;if(el.dataset.img){el.style.backgroundImage=`url("${el.dataset.img}")`;return}getImg(el.dataset.q).then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})})}
+const im=(p,c='im',x='')=>`<div class="${c}" data-q="${esc(p.q)}" ${p.img?`data-img="${esc(p.img)}"`:''} ${x}></div>`;
 /* ---- UI ---- */
 const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
 function upd(){$('#cn').textContent=cnt();const a=S.addrs[S.ai];$('#dto').textContent=a.n.split(' ')[0]+' · '+a.c.split(',')[0];$('#sc').innerHTML=CATS().map(c=>`<option ${c==CAT?'selected':''}>${esc(c)}</option>`).join('');
@@ -154,10 +114,12 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 function shop(){const q=Q.toLowerCase(),L=ALL().filter(p=>(CAT=='All'||p.c==CAT)&&(p.b+p.n+p.c).toLowerCase().includes(q));
  const home=CAT=='All'&&!q,cs=CATS().slice(1,5);
  $('#main').innerHTML=(home?`<div class="hero"><div><h1>Everything you need, delivered to your door</h1><p>Free delivery on orders over $35</p></div></div><div class="cc">${cs.map(c=>`<div class="cd"><h2>${esc(c)}</h2><div class="q4">${ALL().filter(p=>p.c==c).slice(0,4).map(p=>`<div>${im(p)}${esc(p.q)}</div>`).join('')}</div><a class="lk" style="margin-top:12px" onclick="CAT='${esc(c).replace(/'/g,"\\'")}';go('shop')">See more</a></div>`).join('')}</div>`:'')+
- `<div class="bar"><span>${L.length} results${CAT!='All'?` in <b>${esc(CAT)}</b>`:''}${q?` for <b>"${esc(Q)}"</b>`:''}</span><button class="btn" onclick="more()" id="mb">✨ Load more products with AI</button></div><div class="grid">${L.map(p=>`<div class="pc">${im(p,'im',`onclick="openP(${p.id})"`)}<h3 onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</h3><div class="st">${stars(p.r)} <small>${(+p.rv).toLocaleString()}</small></div><div class="bt">${p.bt}+ bought in past month</div><div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}</div>${p.was?`<div class="was">List: <s>${money(p.was)}</s></div>`:''}<div class="dv"><span class="pm">✓prime</span> FREE delivery <b>${dd(1+p.id%3)}</b></div><button class="btn" onclick="add(${p.id})">Add to cart</button></div>`).join('')||'<div class="pnl">No results.</div>'}</div>`}
+ `<div class="bar"><span>${L.length} results${CAT!='All'?` in <b>${esc(CAT)}</b>`:''}${q?` for <b>"${esc(Q)}"</b>`:''}</span><span><button class="btn" onclick="more()" id="mb">✨ Load more products with AI</button> <button class="btn" onclick="exportCat()">⬇ Export products.json</button></span></div><div class="grid">${L.map(p=>`<div class="pc">${im(p,'im',`onclick="openP(${p.id})"`)}<h3 onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</h3><div class="st">${stars(p.r)} <small>${(+p.rv).toLocaleString()}</small></div><div class="bt">${p.bt}+ bought in past month</div><div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}</div>${p.was?`<div class="was">List: <s>${money(p.was)}</s></div>`:''}<div class="dv"><span class="pm">✓prime</span> FREE delivery <b>${dd(1+p.id%3)}</b></div><button class="btn" onclick="add(${p.id})">Add to cart</button></div>`).join('')||'<div class="pnl">No results.</div>'}</div>`}
 async function api(path,body){if(!WORKER){toast('Set WORKER URL in index.html first');return null}try{const r=await fetch(WORKER.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j}catch(e){toast('AI error: '+e.message);return null}}
 async function more(){const b=$('#mb'),c=CAT=='All'?CATS().slice(1)[Math.floor(Math.random()*(CATS().length-1))]:CAT;b.textContent='Generating…';
- const j=await api('/products',{category:c,count:10,lang:'en',exclude:ALL().filter(p=>p.c==c).map(p=>p.n)});if(j?.products?.length){let id=Math.max(1000,...S.extra.map(p=>p.id+1));j.products.forEach(x=>S.extra.push(Object.assign(mk(id++,x.b,x.n,x.c,x.p,x.q),{d:x.d})));toast(j.products.length+' new products added to '+c);go('shop')}else b.textContent='✨ Load more products with AI'}
+ const j=await api('/products',{category:c,count:10,lang:'en',exclude:ALL().filter(p=>p.c==c).map(p=>p.n)});if(j?.products?.length){let id=Math.max(1000,...S.extra.map(p=>p.id+1));j.products.forEach(x=>S.extra.push(Object.assign(mk(id++,x.b,x.n,x.c,x.p,x.q,x.d),{d:x.d})));toast(j.products.length+' new products added to '+c);go('shop')}else b.textContent='✨ Load more products with AI'}
+function exportCat(){const out=ALL().map(p=>{const o={b:p.b,n:p.n,c:p.c,p:p.p,q:p.q};if(p.d)o.d=p.d;if(p.img||IC[p.q])o.img=p.img||IC[p.q];return o});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,products:out},null,1)],{type:'application/json'}));a.download='products.json';a.click();toast(out.length+' products exported (photo links included)')}
 function add(id,q=1){S.cart[id]=(S.cart[id]||0)+q;upd();toast('Added to cart: '+find(id).b+' '+find(id).n.slice(0,30)+'…')}
 function openP(id){const p=find(id),rv=S.rvs[id];$('#mod').innerHTML=`<button class="x" onclick="closeP()">×</button>${im(p)}<div><h2><b>${esc(p.b)}</b> ${esc(p.n)}</h2><div class="st">${stars(p.r)} <small>${p.r} · ${(+p.rv).toLocaleString()} ratings</small></div><hr>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}<div class="dv"><span class="pm">✓prime</span> FREE delivery <b>${dd(1+p.id%3)}</b></div><div class="green" style="font-size:18px">In Stock</div><ul>${(p.d||['Brand-new, sealed in original packaging','30-day free returns','Ships from PongMart warehouse','2-year imaginary warranty']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" onclick="add(${p.id});closeP()">Add to cart</button> <button class="btn btn2" onclick="add(${p.id});closeP();go('cart')">Buy Now</button>
  <h3>Customer reviews</h3><div id="rv">${rv?rvh(rv):`<button class="btn" onclick="rev(${p.id})">✨ Generate reviews with AI</button>`}</div></div>`;$('#ov').classList.add('on');hydrate()}
@@ -188,5 +150,5 @@ const ctx=()=>`Customer: ${S.addrs[S.ai].n}, address: ${S.addrs[S.ai].s}, ${S.ad
 async function sendCS(t){t=(t||'').trim();if(!t||wait)return;$('#ci').value='';CH.push({r:'user',t});wait=true;renderCS();
  const j=await api('/chat',{messages:CH.slice(-12).map(m=>({role:m.r,content:m.t})),context:ctx(),lang:'en'});wait=false;
  CH.push({r:'assistant',t:j?.reply||"Sorry, I'm having trouble connecting right now. Please try again in a moment."});renderCS()}
-go('shop');
+loadCatalog().then(ok=>{if(ok)go('shop')});
 </script></body></html>
