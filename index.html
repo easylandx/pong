@@ -262,15 +262,20 @@ async function sendCS(t){t=(t||'').trim();if(!t||wait)return;ga('chat_message');
  CH.push({r:'assistant',t:j?.reply||T("Sorry, I'm having trouble connecting right now. Please try again in a moment.")});renderCS()}
 /* ---- Step 5: deals, recommendations, coupon, tracking ---- */
 const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/day),mins=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-const claim=id=>Math.min(97,Math.round(24+(id*13%30)+mins()/1440*45));
-function ct(){const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const s=Math.floor((e-n)/1e3),f=x=>String(x).padStart(2,'0');return f(Math.floor(s/3600))+':'+f(Math.floor(s%3600/60))+':'+f(s%60)}
+/* Deal of the Day: random on every load, rotates every 60 s without a refresh */
+const DEAL_MS=6e4;let DEAL=null;
+function dealPick(){const L=ALL().filter(p=>p.off>=15);if(!L.length)return null;
+ if(!DEAL||Date.now()-DEAL.t0>=DEAL_MS){const prev=DEAL&&DEAL.m,pool=L.length>1?L.filter(p=>p!=prev):L,m=pool[Math.floor(Math.random()*pool.length)],more=L.filter(p=>p!=m).map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]);DEAL={m,more,t0:Date.now()}}
+ return DEAL}
+const claim=id=>{const fr=DEAL?Math.min(1,(Date.now()-DEAL.t0)/DEAL_MS):0;return Math.min(97,Math.round(24+(id*13%30)+fr*45))};
+function ct(){const s=DEAL?Math.max(0,Math.ceil((DEAL_MS-(Date.now()-DEAL.t0))/1e3)):DEAL_MS/1e3,f=x=>String(x).padStart(2,'0');return f(Math.floor(s/60))+':'+f(s%60)}
 const lb=id=>`<div class="lb"><i class="lbf" data-i="${id}" style="width:${claim(id)}%"></i></div><small class="lbt" data-i="${id}">${claim(id)}% ${T('claimed')}</small>`;
 const mini=(p,deal)=>`<div class="mc">${im(p,'im',`onclick="openP(${p.id})"`)}<div class="mt" onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}${deal?lb(p.id):`<div class="st">${stars(p.r)}</div>`}<button class="btn" onclick="add(${p.id})">${T('Add to cart')}</button></div>`;
-function dealsH(){const L=ALL().filter(p=>p.off>=15);if(!L.length)return'';const m=L[dayN()%L.length],more=L.filter(p=>p!=m).sort((a,b)=>((a.id*31+dayN())%97)-((b.id*31+dayN())%97)).slice(0,6);
+function dealsH(){const D=dealPick();if(!D)return'';const m=D.m,more=D.more;
  return `<div class="pnl dd"><div class="ddh"><h2>${T('⚡ Deal of the Day')}</h2><span>${T('Ends in')} <b class="cdn">${ct()}</b></span></div><div class="ddb">${im(m,'im',`onclick="openP(${m.id})"`)}<div><h3 style="font-weight:400;font-size:20px;margin:0 0 6px;cursor:pointer" onclick="openP(${m.id})"><b>${esc(m.b)}</b> ${esc(m.n)}</h3><div class="st">${stars(m.r)} <small>${(+m.rv).toLocaleString(LOC())}</small></div><div><span class="dl">-${m.off}% ${T('today')}</span>${price(m.p)}</div><div class="was">${T('List:')} <s>${money(m.was)}</s></div><div style="max-width:320px;margin:10px 0">${lb(m.id)}</div><button class="btn btn2" onclick="add(${m.id})">${T('Add to cart')}</button> <button class="btn" onclick="openP(${m.id})">${T('See details')}</button></div></div>${more.length?`<h3>${T('More lightning deals')}</h3><div class="hs">${more.map(p=>mini(p,1)).join('')}</div>`:''}</div>`}
 function viewedH(){const V=(S.viewed||[]).map(find).filter(Boolean);if(!V.length)return'';const v=V[0],rel=ALL().filter(p=>p.c==v.c&&!V.includes(p)).slice(0,8);
  return (rel.length?`<div class="pnl" style="margin-top:18px"><h2>${T('Because you viewed')} ${esc(v.b)} ${esc(v.n.split(',')[0].slice(0,40))}</h2><div class="hs">${rel.map(p=>mini(p)).join('')}</div></div>`:'')+(V.length>1?`<div class="pnl" style="margin-top:18px"><h2>${T('Recently viewed')}</h2><div class="hs">${V.slice(0,8).map(p=>mini(p)).join('')}</div></div>`:'')}
-setInterval(()=>{document.querySelectorAll('.cdn').forEach(e=>e.textContent=ct());document.querySelectorAll('.lbf').forEach(e=>e.style.width=claim(+e.dataset.i)+'%');document.querySelectorAll('.lbt').forEach(e=>e.textContent=claim(+e.dataset.i)+'% '+T('claimed'))},1000);
+setInterval(()=>{if(DEAL&&Date.now()-DEAL.t0>=DEAL_MS){const el=document.querySelector('.dd');if(el){el.outerHTML=dealsH();hydrate()}}document.querySelectorAll('.cdn').forEach(e=>e.textContent=ct());document.querySelectorAll('.lbf').forEach(e=>e.style.width=claim(+e.dataset.i)+'%');document.querySelectorAll('.lbt').forEach(e=>e.textContent=claim(+e.dataset.i)+'% '+T('claimed'))},1000);
 function cpYes(){S.coupon='PONG15';S.cpn=1;$('#cp').classList.remove('on');upd();toast(T('Coupon PONG15 added – applied at checkout'))}
 function cpNo(){S.cpn=1;$('#cp').classList.remove('on');upd()}
 function promo(){const v=$('#pcode').value.trim().toUpperCase();if(v=='PONG15'){S.coupon='PONG15';go('cart')}else toast(T('Invalid promo code'))}
