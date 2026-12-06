@@ -8,7 +8,7 @@
    "c": "Electronics",
    "p": 79.99,
    "q": "over-ear headphones",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Headphones_1.jpg/500px-Headphones_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 1,
@@ -17,7 +17,7 @@
    "c": "Electronics",
    "p": 59.99,
    "q": "mechanical keyboard",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mechanical_Keyboard.jpg/500px-Mechanical_Keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 2,
@@ -26,7 +26,7 @@
    "c": "Electronics",
    "p": 649,
    "q": "mirrorless camera",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Mirrorless_Camera_Sensor.jpg/500px-Mirrorless_Camera_Sensor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 3,
@@ -35,7 +35,7 @@
    "c": "Electronics",
    "p": 549,
    "q": "laptop computer",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/IBM_Thinkpad_R51.jpg/500px-IBM_Thinkpad_R51.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 4,
@@ -44,7 +44,7 @@
    "c": "Electronics",
    "p": 34.99,
    "q": "bluetooth speaker",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/JBL_Flip_3_bluetooth_speaker_%28DSCF2653%29.jpg/500px-JBL_Flip_3_bluetooth_speaker_%28DSCF2653%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 5,
@@ -53,7 +53,7 @@
    "c": "Electronics",
    "p": 199,
    "q": "quadcopter drone",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2015_Dron_DJI_Phantom_3_Advanced.JPG/500px-2015_Dron_DJI_Phantom_3_Advanced.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 6,
@@ -62,7 +62,7 @@
    "c": "Electronics",
    "p": 89,
    "q": "smartwatch",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Black_Olio_Brown_Leather_Strap_Front.jpg/500px-Black_Olio_Brown_Leather_Strap_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 7,
@@ -71,7 +71,7 @@
    "c": "Electronics",
    "p": 329,
    "q": "tablet computer",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tablet_computer.jpg/500px-Tablet_computer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 8,
@@ -80,7 +80,7 @@
    "c": "Electronics",
    "p": 27.99,
    "q": "power bank",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Turbo_Akku_Vac_Easy_Home_VC_618WP_-_battery_pack-1376.jpg/500px-Turbo_Akku_Vac_Easy_Home_VC_618WP_-_battery_pack-1376.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 9,
@@ -89,7 +89,7 @@
    "c": "Electronics",
    "p": 49.99,
    "q": "game controller",
-   "img": ""
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/500px-Nintendo-Switch-Pro-Controller-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
    "id": 10,
@@ -387,6 +387,782 @@
    "p": 14.99,
    "q": "notebook journal",
    "img": ""
+  },
+  {
+   "b": "PawNest",
+   "n": "Self-Cleaning Cat Litter Box with Carbon Filter, Front Door Latch",
+   "c": "Pets",
+   "p": 129.99,
+   "q": "self cleaning cat litter box",
+   "d": [
+    "Carbon odor filter",
+    "Easy front access",
+    "Rake-free cleaning design"
+   ]
+  },
+  {
+   "b": "BarkHarbor",
+   "n": "Interactive Treat-Dispensing Dog Puzzle Feeder, Slow-Release Design",
+   "c": "Pets",
+   "p": 24.5,
+   "q": "dog treat dispensing toy",
+   "d": [
+    "Slows fast eating",
+    "Stimulates mental play",
+    "Dishwasher-safe parts"
+   ]
+  },
+  {
+   "b": "FeatherForge",
+   "n": "Premium Bird Seed Mix with Fruit Bits, 5 lb Resealable Bag",
+   "c": "Pets",
+   "p": 18.75,
+   "q": "bird seed bag",
+   "d": [
+    "Resealable freshness",
+    "Fruit and seed blend",
+    "Great for everyday feeding"
+   ]
+  },
+  {
+   "b": "TailSpring",
+   "n": "Orthopedic Dog Bed with Removable Washable Cover, Memory Foam Core",
+   "c": "Pets",
+   "p": 54.99,
+   "q": "orthopedic dog bed",
+   "d": [
+    "Supports joints",
+    "Removable zip cover",
+    "Non-slip base"
+   ]
+  },
+  {
+   "b": "WhiskerWorks",
+   "n": "Automatic Cat Water Fountain, LED Light, 2.0L Capacity",
+   "c": "Pets",
+   "p": 39.95,
+   "q": "cat water fountain",
+   "d": [
+    "Recirculating filtration",
+    "Quiet water flow",
+    "Easy clean reservoir"
+   ]
+  },
+  {
+   "b": "K9Command",
+   "n": "Training Clicker with Strap, Pocket-Sized, Loud Crisp Sound",
+   "c": "Pets",
+   "p": 7.99,
+   "q": "dog clicker",
+   "d": [
+    "Consistent clicking sound",
+    "Secure wrist strap",
+    "Fits in pocket"
+   ]
+  },
+  {
+   "b": "PurrGlide",
+   "n": "Lint-Free Cat Grooming Glove, Soft Silicone Bristles",
+   "c": "Pets",
+   "p": 15.49,
+   "q": "cat grooming glove",
+   "d": [
+    "Reduces loose fur",
+    "Gentle massage feel",
+    "Easy rinse cleanup"
+   ]
+  },
+  {
+   "b": "CedarChirp",
+   "n": "Sisal Scratching Post for Cats, Upright Base with Replaceable Pad",
+   "c": "Pets",
+   "p": 22.99,
+   "q": "cat scratching post",
+   "d": [
+    "Attracts scratching behavior",
+    "Durable sisal texture",
+    "Stable weighted base"
+   ]
+  },
+  {
+   "b": "AquAqua",
+   "n": "Hang-On Aquarium Filter with Bio Media, Quiet Flow 300 GPH",
+   "c": "Pets",
+   "p": 79,
+   "q": "aquarium filter",
+   "d": [
+    "Multiple-stage filtration",
+    "Easy cartridge access",
+    "Low-noise operation"
+   ]
+  },
+  {
+   "b": "ReefReady",
+   "n": "Water Conditioner for Aquariums, Dechlorinator + Chloramine Neutralizer, 16 oz",
+   "c": "Pets",
+   "p": 12.99,
+   "q": "aquarium water conditioner bottle",
+   "d": [
+    "Neutralizes chlorine",
+    "Helps protect fish slime coat",
+    "Fast-acting formula"
+   ]
+  },
+  {
+   "b": "PetMateo",
+   "n": "High-Visibility Reflective Dog Harness, No-Pull Front Clip",
+   "c": "Pets",
+   "p": 21.49,
+   "q": "dog harness reflective",
+   "d": [
+    "Front clip reduces pulling",
+    "Soft padded straps",
+    "Quick-adjust buckles"
+   ]
+  },
+  {
+   "b": "HoloPaw",
+   "n": "Squeaky Rubber Dog Toy, Bounce and Durability for Fetch",
+   "c": "Pets",
+   "p": 11.25,
+   "q": "rubber dog squeaky toy",
+   "d": [
+    "Bouncy design for fetch",
+    "Resists chewing wear",
+    "Squeaker encourages play"
+   ]
+  },
+  {
+   "b": "FinNibbles",
+   "n": "Betta Fish Food Pellets, Protein-Rich Formula, 3.5 oz",
+   "c": "Pets",
+   "p": 10.5,
+   "q": "betta fish food",
+   "d": [
+    "Protein-rich nutrition",
+    "Slow-sinking pellets",
+    "Supports vibrant color"
+   ]
+  },
+  {
+   "b": "LitterLuxe",
+   "n": "Clumping Cat Litter, Low Dust, Odor Control, 20 lb Bag",
+   "c": "Pets",
+   "p": 23.99,
+   "q": "clumping cat litter",
+   "d": [
+    "Low-dust formula",
+    "Strong clumping performance",
+    "Helps control ammonia smell"
+   ]
+  },
+  {
+   "b": "SnuggleBuds",
+   "n": "Warm Pet Heating Pad for Cats & Small Dogs, Auto-Off Safety Timer",
+   "c": "Pets",
+   "p": 29.99,
+   "q": "pet heating pad",
+   "d": [
+    "Auto-off for safety",
+    "Machine-washable cover",
+    "Comfort warmth for naps"
+   ]
+  },
+  {
+   "b": "FeatherSafe",
+   "n": "Cage-Cleaning Bird Brush Set, Safe Bristles and Scraper Tool",
+   "c": "Pets",
+   "p": 14.5,
+   "q": "bird cage cleaning brush",
+   "d": [
+    "Reaches corners easily",
+    "Scraper for stubborn mess",
+    "Safe bristle materials"
+   ]
+  },
+  {
+   "b": "WilderNest",
+   "n": "Hygienic Snake Cave Hideout (reptile hide), UV-safe, hinged roof",
+   "c": "Pets",
+   "p": 34.99,
+   "q": "reptile hide cave",
+   "d": [
+    "UV-stable material",
+    "Easy top-access for cleaning",
+    "Fits most 20–30 gallon tanks"
+   ]
+  },
+  {
+   "b": "AquaPaw Science",
+   "n": "Freshwater Aquarium Bio-Filter Sponge Kit, 3-stage, pre-seeded media",
+   "c": "Pets",
+   "p": 27.5,
+   "q": "aquarium filter sponge",
+   "d": [
+    "Reduces ammonia and nitrite",
+    "3-stage sponge layers",
+    "Rinsable, reusable design"
+   ]
+  },
+  {
+   "b": "BirdBloom Forge",
+   "n": "Foraging Puzzle Bird Feeder, chew-safe, adjustable treat cups",
+   "c": "Pets",
+   "p": 22.99,
+   "q": "bird foraging toy",
+   "d": [
+    "Encourages natural foraging",
+    "Adjustable cup sizes",
+    "Easy refilling through top lid"
+   ]
+  },
+  {
+   "b": "Canine CalmWorks",
+   "n": "Cooling Cooling Mat for Pets, gel-free phase-change, washable cover",
+   "c": "Pets",
+   "p": 24,
+   "q": "pet cooling mat",
+   "d": [
+    "Phase-change cooling",
+    "Machine-washable cover",
+    "Non-slip base backing"
+   ]
+  },
+  {
+   "b": "FelineGleam",
+   "n": "Catnip Infused Interactive Scratch Pad, cardboard, replaceable inserts",
+   "c": "Pets",
+   "p": 18.75,
+   "q": "cardboard cat scratcher",
+   "d": [
+    "Catnip-infused top layer",
+    "Replaceable insert system",
+    "Compact for small rooms"
+   ]
+  },
+  {
+   "b": "Tortoise Trail Co.",
+   "n": "Reptile Heat Basking Rock Mat, low-temp warmth, textured non-slip",
+   "c": "Pets",
+   "p": 39.95,
+   "q": "reptile heat rock",
+   "d": [
+    "Textured surface grip",
+    "Designed for basking behavior",
+    "Low-profile setup for tanks"
+   ]
+  },
+  {
+   "b": "WhiskerWoven",
+   "n": "Small Animal Hay Feeder Basket, no-waste design, hanging seagrass",
+   "c": "Pets",
+   "p": 16.49,
+   "q": "hay feeder hanging",
+   "d": [
+    "Minimizes hay scatter",
+    "Seagrass exterior weave",
+    "Easy clip-on installation"
+   ]
+  },
+  {
+   "b": "Kelp & Claw",
+   "n": "Marine Aquarium Algae Magnet Scraper, strong neodymium magnets",
+   "c": "Pets",
+   "p": 14.99,
+   "q": "aquarium algae scraper",
+   "d": [
+    "Strong magnetic grip",
+    "Scratch-resistant pad",
+    "Telescope-friendly for tall tanks"
+   ]
+  },
+  {
+   "b": "Nocturne Naps",
+   "n": "Ferret Hammock Treadle, double-layer fleece, detachable straps",
+   "c": "Pets",
+   "p": 21.25,
+   "q": "ferret hammock",
+   "d": [
+    "Double-layer comfort",
+    "Detachable strap system",
+    "Machine-washable fleece"
+   ]
+  },
+  {
+   "b": "PawPrint Botanics",
+   "n": "Edible Training Treats for Dogs, pumpkin-chicken soft bites, 8 oz",
+   "c": "Pets",
+   "p": 12.99,
+   "q": "dog treats",
+   "d": [
+    "Soft, easy-to-break bites",
+    "Pumpkin-based recipe",
+    "Great for training sessions"
+   ]
+  },
+  {
+   "b": "ReefRinse Labs",
+   "n": "Saltwater Aquarium Dry Rock Cleaner Brush, bristle-safe tools set",
+   "c": "Pets",
+   "p": 18.49,
+   "q": "aquarium cleaning brush",
+   "d": [
+    "Bristle-safe for live rock",
+    "Ergonomic handle grip",
+    "Includes 2 brush heads"
+   ]
+  },
+  {
+   "b": "CanaryCraftworks",
+   "n": "Bird Nesting Leaf Liner Bundle, natural fibers, chemical-free",
+   "c": "Pets",
+   "p": 11.75,
+   "q": "bird nesting material",
+   "d": [
+    "Natural fiber blend",
+    "Safe for small birds",
+    "Helps create nest comfort"
+   ]
+  },
+  {
+   "b": "Aquilo Birdgear",
+   "n": "Outdoor Hanging Bird Bath Perch, weatherproof ceramic look",
+   "c": "Pets",
+   "p": 29.95,
+   "q": "bird bath hanging",
+   "d": [
+    "Weather-resistant finish",
+    "Built-in perch for sipping",
+    "Easy to refill basin"
+   ]
+  },
+  {
+   "b": "StealthShell",
+   "n": "Aquatic Turtle Substrate Sieve, fine-mesh cleaner for gravel",
+   "c": "Pets",
+   "p": 15.5,
+   "q": "aquarium gravel sieve",
+   "d": [
+    "Fine-mesh filtration",
+    "Quick rinse-through design",
+    "Helps remove debris during water changes"
+   ]
+  },
+  {
+   "b": "Feather & Function",
+   "n": "Parrot Perch Sand-Cushion Cover, replaceable grit strips",
+   "c": "Pets",
+   "p": 19.99,
+   "q": "bird perch",
+   "d": [
+    "Replaceable grit strips",
+    "Smoother cushioned backing",
+    "Promotes foot health grooming"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Small_bird_perching_on_a_branch.jpg/500px-Small_bird_perching_on_a_branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "SqueakGuard",
+   "n": "Durable Rodent Chew Block, applewood + mineral salt, safe-caged",
+   "c": "Pets",
+   "p": 13.25,
+   "q": "rodent chew toy",
+   "d": [
+    "Applewood flavor profile",
+    "Salt-infused mineral blend",
+    "Designed for sturdy cage mounting"
+   ]
+  },
+  {
+   "b": "PawNest Basics",
+   "n": "Beginner Kit: Calming Dog Bed + Non-Slip Base (Medium, Machine Washable)",
+   "c": "Pets",
+   "p": 24.99,
+   "q": "dog bed non slip",
+   "d": [
+    "Soft bolster for easy settling",
+    "Non-slip bottom for training areas",
+    "Removable cover, machine washable"
+   ]
+  },
+  {
+   "b": "WhiskerWay",
+   "n": "Starter Litter Box Set: Hooded Tray + Charcoal Filter (Easy-Clean, Large)",
+   "c": "Pets",
+   "p": 32.49,
+   "q": "hooded litter box",
+   "d": [
+    "Large entry for comfortable use",
+    "Charcoal filter helps reduce odor",
+    "Quick-release lid for cleaning"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Everything_for_the_garden_%2816666942630%29.jpg/500px-Everything_for_the_garden_%2816666942630%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "TailTidy",
+   "n": "Beginner Grooming Brush: Slicker Brush with Soft Pins (Small/Medium Pets)",
+   "c": "Pets",
+   "p": 12.95,
+   "q": "pet grooming brush",
+   "d": [
+    "Gentle soft pins for first-time brushing",
+    "Comfort grip handle",
+    "Helps remove loose fur and tangles"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Illustrated_front_cover_from_The_Queenslander%2C_January_4%2C_1934_%286940104848%29.jpg/500px-Illustrated_front_cover_from_The_Queenslander%2C_January_4%2C_1934_%286940104848%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "FurFirst",
+   "n": "Puppy Training Treat Pouch + Clip (Leakproof, Carabiner Attachment)",
+   "c": "Pets",
+   "p": 15.5,
+   "q": "dog treat pouch",
+   "d": [
+    "Hands-free clip for walks and training",
+    "Secure closure to prevent spills",
+    "Easy to refill and wipe clean"
+   ]
+  },
+  {
+   "b": "ClawCare Supply",
+   "n": "Starter Cat Nail Trimmer: Safety Guard + Ergonomic Handle (Small Animals)",
+   "c": "Pets",
+   "p": 13.99,
+   "q": "cat nail clipper",
+   "d": [
+    "Safety guard for cautious trimming",
+    "Comfort grip for better control",
+    "Includes quick-start care guide"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/AT_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547951.jpg/500px-AT_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547951.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "Aquapet Ease",
+   "n": "Beginner Betta Tank Kit: 3-Gallon Glass + LED Light (Starter Setup, No Brand)",
+   "c": "Pets",
+   "p": 39.99,
+   "q": "glass aquarium",
+   "d": [
+    "Bright LED for easy viewing",
+    "Compact 3-gallon size for beginners",
+    "Simple setup included with lid"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Stained_Glass%2C_Berlin_Aquarium_%283914111042%29.jpg/500px-Stained_Glass%2C_Berlin_Aquarium_%283914111042%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "KibbleCraft",
+   "n": "Slow Feeder Dog Bowl: Beginner Anti-Gulp Dish (Adjustable Insert, 7 Cups)",
+   "c": "Pets",
+   "p": 21.49,
+   "q": "slow feeder dog bowl",
+   "d": [
+    "Reduces fast eating and gulping",
+    "Beginner insert for gradual training",
+    "Dishwasher-safe bowl"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dark_Gray_Slow_Feeder_Dog_Bowl_with_Labyrinth_Pattern.jpg/500px-Dark_Gray_Slow_Feeder_Dog_Bowl_with_Labyrinth_Pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "BirdBuddy Starter",
+   "n": "Parakeet Perch & Foot Mat Set: Natural Wooden Perches (Assorted Sizes)",
+   "c": "Pets",
+   "p": 18.75,
+   "q": "bird perch",
+   "d": [
+    "Helps support foot health",
+    "Natural texture for everyday grip",
+    "Easy to install on standard cages"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Small_bird_perching_on_a_branch.jpg/500px-Small_bird_perching_on_a_branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "Hammy Happy",
+   "n": "Small Animal Starter Hideout: Cozy Tunnel House (Absorbent Bedding-Friendly)",
+   "c": "Pets",
+   "p": 14.25,
+   "q": "pet hideout",
+   "d": [
+    "Dark, secure shelter for stress-free rest",
+    "Smooth interior for safe exploring",
+    "Easy to rinse and dry"
+   ]
+  },
+  {
+   "b": "LunaLitter Tools",
+   "n": "Beginner Litter Scooper & Waste Bag Holder (Sturdy Plastic, Snap-On Design)",
+   "c": "Pets",
+   "p": 9.99,
+   "q": "cat litter scooper",
+   "d": [
+    "Fine mesh for cleaner scoops",
+    "Snap-on holder keeps bags handy",
+    "Comfort grip for daily use"
+   ]
+  },
+  {
+   "b": "Purrfect Starter",
+   "n": "Cat Water Fountain Starter: Recirculating Pump + Flow Control (Quiet Operation)",
+   "c": "Pets",
+   "p": 29.99,
+   "q": "cat water fountain",
+   "d": [
+    "Quiet recirculating water for fresh drinking",
+    "Flow control for adjustable streaming",
+    "Easy-clean bowl and pump"
+   ]
+  },
+  {
+   "b": "LeashLogic",
+   "n": "Beginner Dog Leash Set: Reflective 4 ft Leash + Padded Handle (Comfort Fit)",
+   "c": "Pets",
+   "p": 16.49,
+   "q": "dog leash",
+   "d": [
+    "Reflective stitching for low-light visibility",
+    "Padded handle reduces hand strain",
+    "Sturdy clip for secure attachment"
+   ]
+  },
+  {
+   "b": "VetSure FirstAid",
+   "n": "Pet First Aid Starter Pouch: Bandage + Tweezers + Instant Cold Pack (Travel Kit)",
+   "c": "Pets",
+   "p": 24,
+   "q": "pet first aid kit",
+   "d": [
+    "Compact kit for home and trips",
+    "Includes bandage and tweezers essentials",
+    "Organized compartments for quick access"
+   ]
+  },
+  {
+   "b": "BarkBright",
+   "n": "Beginner Dental Chews: Soft Dental Rope Treats (Puppies & Small Dogs)",
+   "c": "Pets",
+   "p": 18.2,
+   "q": "dog dental chew",
+   "d": [
+    "Soft texture for easier chewing",
+    "Helps reduce plaque buildup with regular use",
+    "Mealtime treat for routine brushing support"
+   ]
+  },
+  {
+   "b": "AquaticAce",
+   "n": "Beginner Aquarium Filter Sponge Set: Mechanical + Bio Sponge Pads (Replaceable, 3 Pack)",
+   "c": "Pets",
+   "p": 19.99,
+   "q": "aquarium filter sponge",
+   "d": [
+    "Supports beneficial bacteria for clear water",
+    "Easy swap pads for quick maintenance",
+    "Designed for mechanical filtration"
+   ]
+  },
+  {
+   "b": "ChirpClick",
+   "n": "Starter Bird Seed Cup & Holder: Easy-Mount Swing Feeder (Anti-Spill Lip)",
+   "c": "Pets",
+   "p": 17.25,
+   "q": "bird feeder",
+   "d": [
+    "Anti-spill lip reduces mess",
+    "Simple mount for most standard cages",
+    "Quick refill design for beginners"
+   ]
+  },
+  {
+   "b": "VetPro Canine Supply",
+   "n": "Canine Enrichment Puzzle Feeder, 3-insert slow feed board",
+   "c": "Pets",
+   "p": 34.99,
+   "q": "dog puzzle feeder",
+   "d": [
+    "Holds kibble for slow eating",
+    "3 adjustable insert levels",
+    "Dishwasher-safe plastic"
+   ]
+  },
+  {
+   "b": "AquaTrace Aquatics",
+   "n": "Reptile Heat Mat Pro, 15x20 inch thermostat-ready warming pad",
+   "c": "Pets",
+   "p": 39.5,
+   "q": "reptile heat mat",
+   "d": [
+    "Even belly-heat distribution",
+    "Professional thermostat compatible",
+    "Non-slip surface for stability"
+   ]
+  },
+  {
+   "b": "ClinicaBird Diagnostics",
+   "n": "Avian Nail Care Kit, professional grinder + safety guard",
+   "c": "Pets",
+   "p": 29,
+   "q": "bird nail clipper",
+   "d": [
+    "Low-vibration motor for control",
+    "Quick-release safety guard",
+    "Includes cleaning brush"
+   ]
+  },
+  {
+   "b": "FelineCare Pro",
+   "n": "Sanitary Litter Mat, heavy-duty anti-track tray liner 35x24",
+   "c": "Pets",
+   "p": 22.99,
+   "q": "cat litter mat",
+   "d": [
+    "Catches and traps litter particles",
+    "Easy rinse textured surface",
+    "Non-slip backing for stability"
+   ]
+  },
+  {
+   "b": "HydroPaw Veterinary",
+   "n": "Portable Pet Water Station, 2.0L stainless bowl with carry handle",
+   "c": "Pets",
+   "p": 24.99,
+   "q": "portable dog water bowl",
+   "d": [
+    "Stainless bowl resists odors",
+    "2L capacity for travel use",
+    "Snap-close lid reduces spills"
+   ]
+  },
+  {
+   "b": "GroomShield Professional",
+   "n": "De-shedding Tool for Dogs, dual-sided undercoat rake 4.5in teeth",
+   "c": "Pets",
+   "p": 18.49,
+   "q": "dog deshedding comb",
+   "d": [
+    "Reaches dense undercoat safely",
+    "Comfort-grip handle for control",
+    "Removes loose fur faster"
+   ]
+  },
+  {
+   "b": "StableWing Equine Pet Co.",
+   "n": "Equine Fly Repellent Wipe System, 30-count vet-formulated wipes",
+   "c": "Pets",
+   "p": 27.75,
+   "q": "horse grooming wipes",
+   "d": [
+    "Quick wipe-on application",
+    "Helps reduce fly irritation",
+    "Individually packed for hygiene"
+   ]
+  },
+  {
+   "b": "CanineMed Sterile",
+   "n": "Veterinary Dog First Aid Pouch, water-resistant organizer kit",
+   "c": "Pets",
+   "p": 42,
+   "q": "pet first aid kit",
+   "d": [
+    "Water-resistant zip pouch",
+    "Modular compartments for tools",
+    "Professional layout for quick access"
+   ]
+  },
+  {
+   "b": "AquariumLogic Systems",
+   "n": "Protein Skimmer Starter Kit, compact foam fractionator for tanks",
+   "c": "Pets",
+   "p": 119.99,
+   "q": "protein skimmer",
+   "d": [
+    "Designed for marine water clarity",
+    "Easy adjustment for foam height",
+    "Includes mounting hardware"
+   ]
+  },
+  {
+   "b": "RodentRail Lab",
+   "n": "Habitat Cleaning Brush Set, 3 sizes for small animal cages",
+   "c": "Pets",
+   "p": 16.99,
+   "q": "small pet cage brush",
+   "d": [
+    "Stiff bristles for caked debris",
+    "Three size heads for corners",
+    "Hangs for quick drying"
+   ]
+  },
+  {
+   "b": "PawSuture Pro",
+   "n": "Pet Wound Wrap Starter, self-adhering bandage roll 2-inch x 5-yard",
+   "c": "Pets",
+   "p": 12.5,
+   "q": "self adhesive bandage",
+   "d": [
+    "Breathable and non-stick surface",
+    "Stays secure without tape",
+    "Easy tear for field use"
+   ]
+  },
+  {
+   "b": "TortoiseNest Care",
+   "n": "Reptile UVB Bulb Fixture, dual-mode stand + reflector for basking",
+   "c": "Pets",
+   "p": 54.99,
+   "q": "uvb reptile light",
+   "d": [
+    "Reflector improves light efficiency",
+    "Stable mounting stand design",
+    "Suitable for professional terrariums"
+   ]
+  },
+  {
+   "b": "BirdBridge Aviary Tools",
+   "n": "Aviary Perch Sandpaper Set, 3 interchangeable texture perches",
+   "c": "Pets",
+   "p": 25.49,
+   "q": "bird perch",
+   "d": [
+    "Helps reduce nail overgrowth",
+    "Multiple textures for foot comfort",
+    "Easy swap for maintenance"
+   ],
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Small_bird_perching_on_a_branch.jpg/500px-Small_bird_perching_on_a_branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "b": "CaninePulse Training",
+   "n": "Professional Clicker Training Kit, dual click + wrist strap",
+   "c": "Pets",
+   "p": 15.99,
+   "q": "dog clicker training",
+   "d": [
+    "Consistent clicking for timing accuracy",
+    "Ergonomic wrist strap",
+    "Includes quick-start card"
+   ]
+  },
+  {
+   "b": "HydroMist Reptile Supply",
+   "n": "Automatic Reptile Mister Timer, adjustable mist cycles for terrariums",
+   "c": "Pets",
+   "p": 33.25,
+   "q": "automatic misting system",
+   "d": [
+    "Programmable mist interval control",
+    "Adjustable nozzle for coverage",
+    "Professional-grade build for daily use"
+   ]
+  },
+  {
+   "b": "FurGuard Clinic",
+   "n": "Veterinary Grade Flea Comb, fine teeth metal comb with case",
+   "c": "Pets",
+   "p": 11.95,
+   "q": "flea comb",
+   "d": [
+    "Fine-tooth spacing for effective combing",
+    "Corrosion-resistant metal",
+    "Includes storage case for hygiene"
+   ]
   }
  ]
 }
