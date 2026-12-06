@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PongMart: Online Shopping</title>
+<link rel="manifest" href="pongmart.webmanifest">
+<meta name="theme-color" content="#131921">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PongMart"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--nav:#131921;--sub:#232F3E;--bg:#EAEDED;--btn:#FFD814;--btn2:#FFA41C;--link:#007185;--price:#B12704;--prime:#00A8E1;--txt:#0F1111;--m:clamp(10px,2.5vw,36px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:"Amazon Ember",Arial,sans-serif;font-size:14px}
@@ -50,6 +55,15 @@ main{max-width:1500px;margin:0 auto;padding:0 var(--m) 50px}
 .opt{display:flex;gap:8px;padding:6px 0;align-items:flex-start;cursor:pointer}.fin input{width:100%;margin:3px 0;padding:7px;border:1px solid #a6a6a6;border-radius:3px}
 .ord{background:#fff;border:1px solid #D5D9D9;border-radius:8px;margin-bottom:16px;overflow:hidden}.ord .h{background:#F0F2F2;padding:12px 18px;display:flex;gap:30px;flex-wrap:wrap;font-size:12px;color:#565959;border-bottom:1px solid #D5D9D9}.ord .h b{display:block;font-size:14px;font-weight:400;color:var(--txt)}
 .ord .b{padding:14px 18px}.prog{height:6px;background:#e3e6e6;border-radius:3px;margin:8px 0 10px;max-width:420px}.prog i{display:block;height:100%;background:#007600;border-radius:3px}
+/* ---- PWA + WhatsApp polish ---- */
+header{padding-top:calc(6px + env(safe-area-inset-top));padding-left:max(var(--m),env(safe-area-inset-left));padding-right:max(var(--m),env(safe-area-inset-right))}
+.pc .btn.wa,.mod .btn.wa,.mc .btn.wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:1px solid #25D366;color:#128C4A;margin-top:6px;font-weight:700}
+.pc .btn.wa{width:100%}.btn.wa:hover{background:#E9FBF0}.btn.wa svg{flex:none}
+.mod .btn.wa{margin-top:0}
+#inst{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:44;display:none;background:var(--nav);color:#fff;border:1px solid #3a4553;border-radius:30px;padding:10px 16px;font-weight:700;box-shadow:0 4px 14px #0004}
+#inst.on{display:block}
+.csb{right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+#toast{max-width:calc(100vw - 32px);text-align:center}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;padding:11px 20px;border-radius:6px;z-index:99;display:none}
 .csb{position:fixed;right:18px;bottom:18px;z-index:45;background:var(--btn);border:1px solid #FCD200;border-radius:30px;padding:12px 20px;font-weight:700;box-shadow:0 4px 14px #0004;color:var(--txt)}.csb:hover{background:#F7CA00}
 #cs{position:fixed;right:18px;bottom:18px;z-index:46;width:min(380px,calc(100vw - 20px));height:min(560px,82vh);background:#fff;border-radius:10px;box-shadow:0 8px 30px #0006;display:none;flex-direction:column;overflow:hidden}#cs.on{display:flex}
@@ -86,6 +100,7 @@ main{max-width:1500px;margin:0 auto;padding:0 var(--m) 50px}
 <div class="sub" id="sub"></div>
 <main id="main"></main>
 <div id="ov" onclick="if(event.target==this)closeP()"><div class="mod" id="mod"></div></div><div id="toast"></div><div id="cp"><div class="cpb"><button class="x" onclick="cpNo()">×</button><div style="font-size:44px">🎁</div><h2 style="margin:6px 0">Welcome to PongMart!</h2><p style="margin:0 0 12px">Take <b>15% off</b> your first order</p><div class="code">PONG15</div><button class="btn btn2" style="width:100%;padding:10px" onclick="cpYes()">Claim my 15% off</button><div style="margin-top:10px"><span class="lk" onclick="cpNo()">No thanks</span></div></div></div>
+<button id="inst" aria-label="Install app">⬇ Install app</button>
 <button class="csb" id="csb" onclick="toggleCS(true)">💬 Customer service</button>
 <div id="cs"><div class="ch"><div class="av">M</div><div style="flex:1">Maya · PongMart Support<small>● Online now</small></div><button title="New chat" onclick="CH=[];put('pmchat',CH);renderCS()">↻</button><button onclick="toggleCS(false)">×</button></div>
 <div id="cm"></div><div id="cq"></div><div class="dm">Demo: simulated agent powered by AI</div><form onsubmit="event.preventDefault();sendCS($('#ci').value)"><input id="ci" placeholder="Type your message…" autocomplete="off"><button class="btn">Send</button></form></div>
@@ -157,7 +172,7 @@ function shop(){const B=baseL(),bs={};B.forEach(p=>bs[p.b]=(bs[p.b]||0)+1);F.br=
  const pgn=pages>1?`<div class="pg"><button class="btn" ${F.page<2?'disabled':''} onclick="pg(${F.page-1})">‹ Previous</button>${[...new Set([1,2,F.page-1,F.page,F.page+1,pages-1,pages])].filter(n=>n>=1&&n<=pages).sort((x,y)=>x-y).map((n,i,a)=>(i&&n-a[i-1]>1?'<span style="padding:7px 4px">…</span>':'')+`<button class="btn ${n==F.page?'btn2':''}" onclick="pg(${n})">${n}</button>`).join('')}<button class="btn" ${F.page>=pages?'disabled':''} onclick="pg(${F.page+1})">Next ›</button></div>`:'';
  $('#main').innerHTML=(home?`<div class="hero"><div><h1>Everything you need, delivered to your door</h1><p>Free delivery on orders over $35</p></div></div><div class="cc">${cs.map(c=>`<div class="cd"><h2>${esc(c)}</h2><div class="q4">${ALL().filter(p=>p.c==c).slice(0,4).map(p=>`<div>${im(p)}${esc(p.q)}</div>`).join('')}</div><a class="lk" style="margin-top:12px" onclick="setCat(${CATS().indexOf(c)})">See more</a></div>`).join('')}</div>`:'')+(home?dealsH()+viewedH():'')+
  `<div class="shp">${fl}<section><div class="bar"><span>${tot?`${(F.page-1)*PER+1}-${(F.page-1)*PER+L.length} of ${tot.toLocaleString()} results`:'No results'}${CAT!='All'?` in <b>${esc(CAT)}</b>`:''}${q?` for <b>"${esc(Q)}"</b>`:''}</span><span class="bt2"><button class="btn fbtn" onclick="$('#fl').classList.add('on')">Filters${nf?' ('+nf+')':''}</button> Sort by: <select onchange="setF('sort',this.value)">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}" ${F.sort==k?'selected':''}>${v}</option>`).join('')}</select></span></div>
- <div class="grid">${L.map(p=>`<div class="pc">${im(p,'im',`onclick="openP(${p.id})"`)}<h3 onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</h3><div class="st">${stars(p.r)} <small>${(+p.rv).toLocaleString()}</small></div><div class="bt">${p.bt}+ bought in past month</div><div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}</div>${p.was?`<div class="was">List: <s>${money(p.was)}</s></div>`:''}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><button class="btn" onclick="add(${p.id})">Add to cart</button></div>`).join('')||`<div class="pnl">No results match your filters. ${nf?'<span class="lk" onclick="clrF()">Clear all filters</span>':''}</div>`}</div>${pgn}
+ <div class="grid">${L.map(p=>`<div class="pc">${im(p,'im',`onclick="openP(${p.id})"`)}<h3 onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</h3><div class="st">${stars(p.r)} <small>${(+p.rv).toLocaleString()}</small></div><div class="bt">${p.bt}+ bought in past month</div><div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}</div>${p.was?`<div class="was">List: <s>${money(p.was)}</s></div>`:''}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><button class="btn" onclick="add(${p.id})">Add to cart</button><button class="btn wa" onclick="shareWA(${p.id})">${WAI}Share</button></div>`).join('')||`<div class="pnl">No results match your filters. ${nf?'<span class="lk" onclick="clrF()">Clear all filters</span>':''}</div>`}</div>${pgn}
  <div style="margin:16px 0"><button class="btn" onclick="more()" id="mb">✨ Load more products with AI</button> <button class="btn" onclick="exportCat()">⬇ Export products.json</button></div></section></div>`}
 async function api(path,body){if(!WORKER){toast('Set WORKER URL in index.html first');return null}try{const r=await fetch(WORKER.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j}catch(e){toast('AI error: '+e.message);return null}}
 async function more(){const b=$('#mb'),c=CAT=='All'?CATS().slice(1)[Math.floor(Math.random()*(CATS().length-1))]:CAT;b.textContent='Generating…';
@@ -165,7 +180,7 @@ async function more(){const b=$('#mb'),c=CAT=='All'?CATS().slice(1)[Math.floor(M
 function exportCat(){const out=ALL().map(p=>{const o={b:p.b,n:p.n,c:p.c,p:p.p,q:p.q};if(p.d)o.d=p.d;if(p.img||IC[p.q])o.img=p.img||IC[p.q];return o});
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,products:out},null,1)],{type:'application/json'}));a.download='products.json';a.click();toast(out.length+' products exported (photo links included)')}
 function add(id,q=1){S.cart[id]=(S.cart[id]||0)+q;upd();toast('Added to cart: '+find(id).b+' '+find(id).n.slice(0,30)+'…')}
-function openP(id){const p=find(id),rv=S.rvs[id];S.viewed=[+id,...(S.viewed||[]).filter(x=>x!=+id)].slice(0,12);put('pm1',S);$('#mod').innerHTML=`<button class="x" onclick="closeP()">×</button>${im(p)}<div><h2><b>${esc(p.b)}</b> ${esc(p.n)}</h2><div class="st">${stars(p.r)} <small>${p.r} · ${(+p.rv).toLocaleString()} ratings</small></div><hr>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><div class="green" style="font-size:18px">In Stock</div><ul>${(p.d||['Brand-new, sealed in original packaging','30-day free returns','Ships from PongMart warehouse','2-year imaginary warranty']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" onclick="add(${p.id});closeP()">Add to cart</button> <button class="btn btn2" onclick="add(${p.id});closeP();go('cart')">Buy Now</button>
+function openP(id){const p=find(id),rv=S.rvs[id];S.viewed=[+id,...(S.viewed||[]).filter(x=>x!=+id)].slice(0,12);put('pm1',S);$('#mod').innerHTML=`<button class="x" onclick="closeP()">×</button>${im(p)}<div><h2><b>${esc(p.b)}</b> ${esc(p.n)}</h2><div class="st">${stars(p.r)} <small>${p.r} · ${(+p.rv).toLocaleString()} ratings</small></div><hr>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><div class="green" style="font-size:18px">In Stock</div><ul>${(p.d||['Brand-new, sealed in original packaging','30-day free returns','Ships from PongMart warehouse','2-year imaginary warranty']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" onclick="add(${p.id});closeP()">Add to cart</button> <button class="btn btn2" onclick="add(${p.id});closeP();go('cart')">Buy Now</button> <button class="btn wa" onclick="shareWA(${p.id})">${WAI}Share on WhatsApp</button>
  <h3>Customer reviews</h3><div id="rv">${rv?rvh(rv):`<button class="btn" onclick="rev(${p.id})">✨ Generate reviews with AI</button>`}</div></div>`;$('#ov').classList.add('on');hydrate()}
 const rvh=r=>r.map(x=>`<div class="rv"><b>${esc(x.name)}</b><div class="st">${stars(x.stars)} <b style="color:var(--txt);letter-spacing:0">${esc(x.title)}</b></div>${esc(x.text)}</div>`).join('');
 async function rev(id){const p=find(id);$('#rv').textContent='Writing reviews…';const j=await api('/reviews',{title:p.b+' '+p.n,lang:'en'});if(j?.reviews){S.rvs[id]=j.reviews;put('pm1',S);$('#rv').innerHTML=rvh(j.reviews)}else $('#rv').innerHTML=`<button class="btn" onclick="rev(${id})">✨ Generate reviews with AI</button>`}
@@ -219,5 +234,23 @@ function track(){const o=S.orders.find(x=>x.id==TID);if(!o){go('orders');return}
  <button class="btn btn2" onclick="chatOrder('${o.id}')">💬 Chat with an agent about this order</button></div>
  <div class="pnl"><h2>Order details</h2><div style="color:#565959;font-size:13px">Ship to: ${esc(o.a)} · Paid with: ${esc(o.pay)} · Total: <b>${money(o.tot)}</b></div>${o.items.map(([i,q])=>{const p=find(i);return p?`<div class="ci">${im(p)}<div class="t"><a class="lk" onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</a><div style="margin-top:4px">Qty: ${q}</div></div></div>`:''}).join('')}</div></div>`}
 
-loadCatalog().then(ok=>{if(ok)go('shop')});
+/* ---- WhatsApp share: WhatsApp Web on desktop, the app on phones ---- */
+const WAI='<svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-1.800-.9-2.900-1.600-4-3.600-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.700-.7 2.700.6 2 2 3.600 3.700 4.700 1.200.8 2.200 1.100 3.200 1.200.8.100 1.700-.3 2.200-.9.300-.4.400-.9.300-1.300l-.4-.2z"/></svg>';
+const isPhone=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function shareWA(id){const p=find(id);if(!p)return;const base=location.origin+location.pathname,url=base+(p.id<1000?'?p='+p.id:'');
+ const txt=`🛒 ${p.b} ${p.n}\n${money(p.p)}${p.off?' (-'+p.off+'%)':''}\n${url}`,q=encodeURIComponent(txt);
+ if(isPhone())location.href='https://wa.me/?text='+q;else window.open('https://web.whatsapp.com/send?text='+q,'_blank','noopener')}
+/* open a shared product link (?p=ID) */
+function openShared(){const id=new URLSearchParams(location.search).get('p');if(id!==null&&find(id)){setTimeout(()=>{openP(+id);cpNo()},300);history.replaceState(null,'',location.pathname)}}
+
+/* ---- PWA: service worker + discreet install button ---- */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('pongmart-sw.js',{scope:'./'}).catch(()=>{}));
+let dip=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone())$('#inst').classList.add('on')});
+addEventListener('appinstalled',()=>{dip=null;$('#inst').classList.remove('on');toast('PongMart installed')});
+$('#inst').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('#inst').classList.remove('on')}else if(isIOS())toast('Tap Share, then "Add to Home Screen"')};
+if(isIOS()&&!standalone())$('#inst').classList.add('on');
+
+loadCatalog().then(ok=>{if(ok){go('shop');openShared()}});
 </script></body></html>
