@@ -201,7 +201,7 @@ const baseL=()=>{const q=Q.toLowerCase();return ALL().filter(p=>(CAT=='All'||p.c
 const filt=L=>L.filter(p=>(F.min===''||p.p>=+F.min)&&(F.max===''||p.p<=+F.max)&&+p.r>=F.rating&&(!F.prime||p.pr)&&(!F.deal||p.off>0)&&(!F.br.length||F.br.includes(p.b)));
 const RK=new Map(),rk=p=>{if(!RK.has(p.id))RK.set(p.id,Math.random());return RK.get(p.id)};
 function sortL(L){const a=[...L];if(F.sort=='feat'&&!Q)a.sort((x,y)=>rk(x)-rk(y));else if(F.sort=='lh')a.sort((x,y)=>x.p-y.p);else if(F.sort=='hl')a.sort((x,y)=>y.p-x.p);else if(F.sort=='rev')a.sort((x,y)=>y.r-x.r||y.rv-x.rv);else if(F.sort=='new')a.sort((x,y)=>y.id-x.id);return a}
-function setF(k,v){F[k]=v;F.page=1;go('shop')}
+function setF(k,v){if(k=='sort')AUTO=false;F[k]=v;F.page=1;go('shop')}
 function setPr(a,b){F.min=a;F.max=b;F.page=1;go('shop')}
 function goPr(){F.min=$('#pmin').value.trim();F.max=$('#pmax').value.trim();F.page=1;go('shop')}
 function tb(i){const b=BL[i],k=F.br.indexOf(b);k<0?F.br.push(b):F.br.splice(k,1);F.page=1;go('shop')}
@@ -209,10 +209,15 @@ function setCat(i){CAT=CATS()[i];F.br=[];F.page=1;go('shop')}
 function clrF(){F={...F,min:'',max:'',rating:0,prime:false,deal:false,br:[],page:1};go('shop')}
 function pg(n){F.page=n;KEEP=1;go('shop');scrollTo(0,0)}
 let BL=[];
-function shop(){const B=baseL(),bs={};B.forEach(p=>bs[p.b]=(bs[p.b]||0)+1);F.br=F.br.filter(b=>bs[b]);
+/* ---- Rotation: each refresh uses the next of the 5 sort options; after a full round, the sorted lists move on one page ---- */
+let START={sort:'feat',page:1},AUTO=true;
+function rotate(){let n=0;try{n=+localStorage.getItem('pm-visit')||0;localStorage.setItem('pm-visit',n+1)}catch(e){n=Math.floor(Math.random()*1000)}
+ const k=Object.keys(SORTS),sort=k[n%k.length],pages=Math.max(1,Math.ceil(ALL().length/PER));
+ START={sort,page:sort=='feat'?1:Math.floor(n/k.length)%pages+1};F.sort=START.sort;F.page=START.page;KEEP=1}
+function shop(){if(AUTO)F.sort=Q?'feat':START.sort;const B=baseL(),bs={};B.forEach(p=>bs[p.b]=(bs[p.b]||0)+1);F.br=F.br.filter(b=>bs[b]);
  BL=Object.keys(bs).sort((x,y)=>F.br.includes(y)-F.br.includes(x)||bs[y]-bs[x]||x.localeCompare(y)).slice(0,40);
  const R=sortL(filt(B)),tot=R.length,pages=Math.max(1,Math.ceil(tot/PER));if(F.page>pages)F.page=pages;
- const L=R.slice((F.page-1)*PER,F.page*PER),q=Q.toLowerCase(),nf=nF(),home=CAT=='All'&&!q&&!nf&&F.page==1&&F.sort=='feat',cs=CATS().slice(1,5);
+ const L=R.slice((F.page-1)*PER,F.page*PER),q=Q.toLowerCase(),nf=nF(),home=CAT=='All'&&!q&&!nf&&(F.page==1||F.page==START.page)&&(F.sort==START.sort||F.sort=='feat'),cs=CATS().slice(1,5);
  const fl=`<aside class="fl" id="fl"><div class="flh"><b style="font-size:16px">${T('Filters')}</b><span><span class="lk" onclick="clrF()">${nf?T('Clear all')+' ('+nf+')':''}</span> <button class="x2" onclick="$('#fl').classList.remove('on')">${T('Done')}</button></span></div>
  <h4>${T('Category')}</h4>${CATS().map((c,i)=>`<div class="lk ${c==CAT?'sel':''}" onclick="setCat(${i})">${esc(cl(c))}</div>`).join('')}
  <h4>${T('Customer Reviews')}</h4>${[4,3,2,1].map(r=>`<div class="lk ${F.rating==r?'sel':''}" onclick="setF('rating',${F.rating==r?0:r})"><span class="st">${stars(r)}</span> ${T('& Up')}</div>`).join('')}
@@ -221,7 +226,7 @@ function shop(){const B=baseL(),bs={};B.forEach(p=>bs[p.b]=(bs[p.b]||0)+1);F.br=
  <h4>${T('Delivery')}</h4><label><input type="checkbox" ${F.prime?'checked':''} onchange="setF('prime',this.checked)"> <span class="pm">✓prime</span></label><label><input type="checkbox" ${F.deal?'checked':''} onchange="setF('deal',this.checked)"> ${T('Deals only (discounted)')}</label>
  <h4>${T('Brand')}</h4><div class="fb">${BL.map((b,i)=>`<label><input type="checkbox" ${F.br.includes(b)?'checked':''} onchange="tb(${i})"> ${esc(b)} <small style="color:#565959">(${bs[b]})</small></label>`).join('')||`<small>${T('No brands')}</small>`}</div></aside>`;
  const pgn=pages>1?`<div class="pg"><button class="btn" ${F.page<2?'disabled':''} onclick="pg(${F.page-1})">${T('‹ Previous')}</button>${[...new Set([1,2,F.page-1,F.page,F.page+1,pages-1,pages])].filter(n=>n>=1&&n<=pages).sort((x,y)=>x-y).map((n,i,a)=>(i&&n-a[i-1]>1?'<span style="padding:7px 4px">…</span>':'')+`<button class="btn ${n==F.page?'btn2':''}" onclick="pg(${n})">${n}</button>`).join('')}<button class="btn" ${F.page>=pages?'disabled':''} onclick="pg(${F.page+1})">${T('Next ›')}</button></div>`:'';
- $('#main').innerHTML=(home?`<div class="hero"><div><h1>${T('Everything you need, delivered to your door')}</h1><p>${T('Free delivery on orders over $35')}</p></div></div><div class="cc">${cs.map(c=>`<div class="cd"><h2>${esc(c)}</h2><div class="q4">${sortL(ALL().filter(p=>p.c==c)).slice(0,4).map(p=>`<div>${im(p)}${esc(p.q)}</div>`).join('')}</div><a class="lk" style="margin-top:12px" onclick="setCat(${CATS().indexOf(c)})">${T('See more')}</a></div>`).join('')}</div>`:'')+(home?dealsH()+viewedH():'')+
+ $('#main').innerHTML=(home?`<div class="hero"><div><h1>${T('Everything you need, delivered to your door')}</h1><p>${T('Free delivery on orders over $35')}</p></div></div><div class="cc">${cs.map(c=>`<div class="cd"><h2>${esc(c)}</h2><div class="q4">${ALL().filter(p=>p.c==c).sort((x,y)=>rk(x)-rk(y)).slice(0,4).map(p=>`<div>${im(p)}${esc(p.q)}</div>`).join('')}</div><a class="lk" style="margin-top:12px" onclick="setCat(${CATS().indexOf(c)})">${T('See more')}</a></div>`).join('')}</div>`:'')+(home?dealsH()+viewedH():'')+
  `<div class="shp">${fl}<section><div class="bar"><span>${tot?`${(F.page-1)*PER+1}-${(F.page-1)*PER+L.length} ${T('of')} ${tot.toLocaleString(LOC())} ${T('results')}`:T('No results')}${CAT!='All'?` ${T('in')} <b>${esc(CAT)}</b>`:''}${q?` ${T('for')} <b>"${esc(Q)}"</b>`:''}</span><span class="bt2"><button class="btn fbtn" onclick="$('#fl').classList.add('on')">${T('Filters')}${nf?' ('+nf+')':''}</button> ${T('Sort by:')} <select onchange="setF('sort',this.value)">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}" ${F.sort==k?'selected':''}>${T(v)}</option>`).join('')}</select></span></div>
  <div class="grid">${L.map(p=>`<div class="pc">${im(p,'im',`onclick="openP(${p.id})"`)}<h3 onclick="openP(${p.id})"><b>${esc(p.b)}</b> ${esc(p.n)}</h3><div class="st">${stars(p.r)} <small>${(+p.rv).toLocaleString(LOC())}</small></div><div class="bt">${p.bt}+ ${T('bought in past month')}</div><div>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}</div>${p.was?`<div class="was">${T('List:')} <s>${money(p.was)}</s></div>`:''}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><button class="btn" onclick="add(${p.id})">${T('Add to cart')}</button><button class="btn wa" onclick="shareWA(${p.id})">${WAI}${T('Share')}</button></div>`).join('')||`<div class="pnl">${T('No results match your filters.')} ${nf?`<span class="lk" onclick="clrF()">${T('Clear all filters')}</span>`:''}</div>`}</div>${pgn}
  <div style="margin:16px 0"><button class="btn" onclick="more()" id="mb">${T('✨ Load more products with AI')}</button> <button class="btn" onclick="exportCat()">${T('⬇ Export products.json')}</button></div></section></div>`}
@@ -358,5 +363,5 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#hp').classList.contains('
 
 
 applyStatic();
-loadCatalog().then(ok=>{if(ok){go('shop');openShared()}});
+loadCatalog().then(ok=>{if(ok){rotate();go('shop');openShared()}});
 </script></body></html>
