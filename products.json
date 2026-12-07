@@ -8152,9 +8152,9 @@
   },
   {
    "b": "Apple",
-   "n": "iPhone 16, 512GB",
+   "n": "iPhone 18 Pro, 256GB",
    "c": "Electronics",
-   "p": 1099.0,
+   "p": 1199,
    "q": "iphone"
   },
   {
@@ -8173,9 +8173,9 @@
   },
   {
    "b": "Apple",
-   "n": "MacBook Air 13-inch, 512GB",
+   "n": "MacBook Air 13-inch (M5), 512GB",
    "c": "Electronics",
-   "p": 1299.0,
+   "p": 1299,
    "q": "macbook air"
   },
   {
@@ -8243,16 +8243,16 @@
   },
   {
    "b": "Google",
-   "n": "Pixel Watch 3, 45mm",
+   "n": "Pixel Watch 5, 45mm",
    "c": "Electronics",
-   "p": 399.0,
+   "p": 429,
    "q": "smartwatch"
   },
   {
    "b": "Xiaomi",
-   "n": "Xiaomi 14T, 512GB",
+   "n": "Xiaomi 17T Pro, 512GB",
    "c": "Electronics",
-   "p": 749.0,
+   "p": 999,
    "q": "xiaomi smartphone"
   },
   {
@@ -8278,9 +8278,9 @@
   },
   {
    "b": "Google",
-   "n": "Pixel 9 Pro, 512GB",
+   "n": "Pixel 11 Pro XL, 256GB",
    "c": "Electronics",
-   "p": 1219.0,
+   "p": 1299,
    "q": "google pixel"
   },
   {
@@ -8383,16 +8383,16 @@
   },
   {
    "b": "Dell",
-   "n": "XPS 13 Laptop",
+   "n": "XPS 13 (2026) Laptop",
    "c": "Electronics",
-   "p": 999.0,
+   "p": 899.99,
    "q": "laptop computer"
   },
   {
    "b": "Apple",
-   "n": "iPad (10th Generation), 64GB",
+   "n": "iPad (A16), 128GB",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 449,
    "q": "ipad"
   },
   {
@@ -8404,9 +8404,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy S24 Ultra, 512GB",
+   "n": "Galaxy S26 Ultra, 512GB",
    "c": "Electronics",
-   "p": 1419.0,
+   "p": 1499.99,
    "q": "samsung galaxy"
   },
   {
@@ -8495,16 +8495,16 @@
   },
   {
    "b": "Google",
-   "n": "Pixel Watch 3, 41mm",
+   "n": "Pixel Watch 5, 41mm",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 399,
    "q": "smartwatch"
   },
   {
    "b": "Apple",
-   "n": "iPad Air 11-inch, 512GB",
+   "n": "iPad Air 13-inch (M4), 128GB",
    "c": "Electronics",
-   "p": 899.0,
+   "p": 949,
    "q": "ipad"
   },
   {
@@ -8593,9 +8593,9 @@
   },
   {
    "b": "JBL",
-   "n": "Flip 6 Portable Speaker, Black",
+   "n": "Flip 7 Portable Speaker, Black",
    "c": "Electronics",
-   "p": 129.95,
+   "p": 149.95,
    "q": "bluetooth speaker"
   },
   {
@@ -8614,9 +8614,9 @@
   },
   {
    "b": "ASICS",
-   "n": "Gel-Kayano 31 Running Shoes, Men's",
+   "n": "Gel-Kayano 33 Running Shoes, Men's",
    "c": "Fashion",
-   "p": 165.0,
+   "p": 169.95,
    "q": "running shoes"
   },
   {
@@ -8691,23 +8691,23 @@
   },
   {
    "b": "Apple",
-   "n": "iPad Air 11-inch, 128GB",
+   "n": "iPad Air 11-inch (M4), 128GB",
    "c": "Electronics",
-   "p": 599.0,
+   "p": 749,
    "q": "ipad"
   },
   {
    "b": "Google",
-   "n": "Pixel 9 Pro, 128GB",
+   "n": "Pixel 11 Pro, 256GB",
    "c": "Electronics",
-   "p": 999.0,
+   "p": 1099,
    "q": "google pixel"
   },
   {
    "b": "Xiaomi",
-   "n": "Smart Band 8",
+   "n": "Smart Band 10",
    "c": "Electronics",
-   "p": 39.0,
+   "p": 49,
    "q": "fitness tracker"
   },
   {
@@ -8747,9 +8747,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "POCO X6 Pro, 256GB",
+   "n": "POCO F8 Pro, 256GB",
    "c": "Electronics",
-   "p": 299.0,
+   "p": 549,
    "q": "xiaomi smartphone"
   },
   {
@@ -8761,9 +8761,9 @@
   },
   {
    "b": "Sony",
-   "n": "WF-1000XM5 Wireless Earbuds",
+   "n": "WF-1000XM6 Wireless Earbuds",
    "c": "Electronics",
-   "p": 299.0,
+   "p": 329.99,
    "q": "wireless earbuds"
   },
   {
@@ -8789,9 +8789,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "Redmi Note 13, 128GB",
+   "n": "Redmi Note 15 5G, 128GB",
    "c": "Electronics",
-   "p": 199.0,
+   "p": 199,
    "q": "xiaomi smartphone"
   },
   {
@@ -8859,16 +8859,16 @@
   },
   {
    "b": "Apple",
-   "n": "Apple Watch Series 10, 46mm",
+   "n": "Apple Watch Series 12, 46mm",
    "c": "Electronics",
-   "p": 429.0,
+   "p": 429,
    "q": "apple watch"
   },
   {
    "b": "Samsung",
-   "n": "Galaxy S24 Ultra, 256GB",
+   "n": "Galaxy S26 Ultra, 256GB",
    "c": "Electronics",
-   "p": 1299.0,
+   "p": 1299.99,
    "q": "samsung galaxy"
   },
   {
@@ -8943,9 +8943,9 @@
   },
   {
    "b": "Garmin",
-   "n": "Forerunner 265 GPS Running Watch",
+   "n": "Forerunner 570 GPS Running Watch",
    "c": "Electronics",
-   "p": 449.99,
+   "p": 549.99,
    "q": "gps watch"
   },
   {
@@ -8985,9 +8985,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch Lite, Yellow",
+   "n": "Switch 2 Console",
    "c": "Electronics",
-   "p": 199.99,
+   "p": 499.99,
    "q": "nintendo switch"
   },
   {
@@ -9015,7 +9015,7 @@
    "b": "Microsoft",
    "n": "Xbox Series X Console",
    "c": "Electronics",
-   "p": 499.99,
+   "p": 799.99,
    "q": "xbox"
   },
   {
@@ -9090,9 +9090,9 @@
   },
   {
    "b": "Apple",
-   "n": "Apple Watch SE, 40mm",
+   "n": "Apple Watch SE 3, 40mm",
    "c": "Electronics",
-   "p": 249.0,
+   "p": 249,
    "q": "apple watch"
   },
   {
@@ -9118,9 +9118,9 @@
   },
   {
    "b": "Apple",
-   "n": "AirPods Max, Sky Blue",
+   "n": "AirPods Max 2, Midnight",
    "c": "Electronics",
-   "p": 549.0,
+   "p": 549,
    "q": "airpods max"
   },
   {
@@ -9132,9 +9132,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "Redmi Note 13 Pro, 512GB",
+   "n": "Redmi Note 15 Pro 5G, 512GB",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 349,
    "q": "xiaomi smartphone"
   },
   {
@@ -9174,9 +9174,9 @@
   },
   {
    "b": "Apple",
-   "n": "AirPods Pro (2nd Generation)",
+   "n": "AirPods Pro 3",
    "c": "Electronics",
-   "p": 249.0,
+   "p": 249,
    "q": "airpods"
   },
   {
@@ -9202,9 +9202,9 @@
   },
   {
    "b": "Bose",
-   "n": "QuietComfort Headphones, White",
+   "n": "QuietComfort Ultra Headphones (2nd Gen), White Smoke",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 449,
    "q": "bose headphones"
   },
   {
@@ -9237,9 +9237,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy Buds3 Pro",
+   "n": "Galaxy Buds4 Pro",
    "c": "Electronics",
-   "p": 249.0,
+   "p": 249.99,
    "q": "wireless earbuds"
   },
   {
@@ -9251,10 +9251,10 @@
   },
   {
    "b": "Apple",
-   "n": "MacBook Air 13-inch, 256GB",
+   "n": "MacBook Neo, 256GB",
    "c": "Electronics",
-   "p": 1099.0,
-   "q": "macbook air"
+   "p": 699,
+   "q": "macbook"
   },
   {
    "b": "Maybelline",
@@ -9286,9 +9286,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy A55 5G, 256GB",
+   "n": "Galaxy Z Flip8, 256GB",
    "c": "Electronics",
-   "p": 499.0,
+   "p": 1099.99,
    "q": "samsung galaxy"
   },
   {
@@ -9342,9 +9342,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy Watch7, 40mm",
+   "n": "Galaxy Watch9, 40mm",
    "c": "Electronics",
-   "p": 299.0,
+   "p": 349.99,
    "q": "smartwatch"
   },
   {
@@ -9384,9 +9384,9 @@
   },
   {
    "b": "Nikon",
-   "n": "Z50 Mirrorless Camera with 16-50mm Lens",
+   "n": "Z50II Mirrorless Camera with 16-50mm Lens",
    "c": "Electronics",
-   "p": 859.0,
+   "p": 1049.95,
    "q": "nikon camera"
   },
   {
@@ -9447,9 +9447,9 @@
   },
   {
    "b": "JBL",
-   "n": "Charge 5 Portable Speaker",
+   "n": "Charge 6 Portable Speaker",
    "c": "Electronics",
-   "p": 179.95,
+   "p": 199.95,
    "q": "bluetooth speaker"
   },
   {
@@ -9594,9 +9594,9 @@
   },
   {
    "b": "Bose",
-   "n": "SoundLink Flex Bluetooth Speaker",
+   "n": "SoundLink Flex Bluetooth Speaker (2nd Gen)",
    "c": "Electronics",
-   "p": 149.0,
+   "p": 149,
    "q": "bluetooth speaker"
   },
   {
@@ -9608,9 +9608,9 @@
   },
   {
    "b": "Apple",
-   "n": "AirPods Max, Space Gray",
+   "n": "AirPods Max 2, (PRODUCT)RED",
    "c": "Electronics",
-   "p": 549.0,
+   "p": 549,
    "q": "airpods max"
   },
   {
@@ -9636,9 +9636,9 @@
   },
   {
    "b": "DJI",
-   "n": "Mini 4 Pro Drone",
+   "n": "Mini 5 Pro Drone",
    "c": "Electronics",
-   "p": 759.0,
+   "p": 759,
    "q": "quadcopter drone"
   },
   {
@@ -9715,7 +9715,7 @@
    "b": "Sony",
    "n": "PlayStation 5 Console, Disc Edition",
    "c": "Electronics",
-   "p": 499.0,
+   "p": 649.99,
    "q": "playstation 5"
   },
   {
@@ -9776,9 +9776,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy Watch7, 44mm",
+   "n": "Galaxy Watch9, 44mm",
    "c": "Electronics",
-   "p": 329.0,
+   "p": 379.99,
    "q": "smartwatch"
   },
   {
@@ -9797,9 +9797,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch Lite, Gray",
+   "n": "Switch 2 + Mario Kart World Bundle",
    "c": "Electronics",
-   "p": 199.99,
+   "p": 549.99,
    "q": "nintendo switch"
   },
   {
@@ -9811,9 +9811,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy S24, 256GB",
+   "n": "Galaxy S26, 256GB",
    "c": "Electronics",
-   "p": 859.0,
+   "p": 899.99,
    "q": "samsung galaxy"
   },
   {
@@ -9825,9 +9825,9 @@
   },
   {
    "b": "HP",
-   "n": "Pavilion 15 Laptop",
+   "n": "OmniBook 5 14 Laptop",
    "c": "Electronics",
-   "p": 599.0,
+   "p": 679,
    "q": "laptop computer"
   },
   {
@@ -9848,7 +9848,7 @@
    "b": "Sony",
    "n": "PlayStation 5 Console, Digital Edition",
    "c": "Electronics",
-   "p": 449.0,
+   "p": 599.99,
    "q": "playstation 5"
   },
   {
@@ -9951,9 +9951,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "Redmi Note 13, 256GB",
+   "n": "Redmi Note 15 5G, 256GB",
    "c": "Electronics",
-   "p": 249.0,
+   "p": 249,
    "q": "xiaomi smartphone"
   },
   {
@@ -9972,9 +9972,9 @@
   },
   {
    "b": "Sony",
-   "n": "WH-1000XM5 Wireless Noise Cancelling Headphones, Black",
+   "n": "WH-1000XM6 Wireless Noise Cancelling Headphones, Black",
    "c": "Electronics",
-   "p": 399.0,
+   "p": 459.99,
    "q": "sony headphones"
   },
   {
@@ -9986,9 +9986,9 @@
   },
   {
    "b": "ASICS",
-   "n": "Gel-Kayano 31 Running Shoes, Women's",
+   "n": "Gel-Kayano 33 Running Shoes, Women's",
    "c": "Fashion",
-   "p": 165.0,
+   "p": 169.95,
    "q": "running shoes"
   },
   {
@@ -10007,9 +10007,9 @@
   },
   {
    "b": "Google",
-   "n": "Pixel 8a, 128GB",
+   "n": "Pixel 10a, 128GB",
    "c": "Electronics",
-   "p": 499.0,
+   "p": 499,
    "q": "google pixel"
   },
   {
@@ -10056,9 +10056,9 @@
   },
   {
    "b": "Apple",
-   "n": "iPad (10th Generation), 256GB",
+   "n": "iPad (A16), 256GB",
    "c": "Electronics",
-   "p": 499.0,
+   "p": 549,
    "q": "ipad"
   },
   {
@@ -10077,23 +10077,23 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy A55 5G, 128GB",
+   "n": "Galaxy Z Fold8, 256GB",
    "c": "Electronics",
-   "p": 449.0,
+   "p": 1899.99,
    "q": "samsung galaxy"
   },
   {
    "b": "Google",
-   "n": "Pixel 9, 256GB",
+   "n": "Pixel 11, 256GB",
    "c": "Electronics",
-   "p": 899.0,
+   "p": 999,
    "q": "google pixel"
   },
   {
    "b": "JBL",
-   "n": "Flip 6 Portable Speaker, Teal",
+   "n": "Flip 7 Portable Speaker, Teal",
    "c": "Electronics",
-   "p": 129.95,
+   "p": 149.95,
    "q": "bluetooth speaker"
   },
   {
@@ -10112,16 +10112,16 @@
   },
   {
    "b": "Bose",
-   "n": "QuietComfort Headphones, Black",
+   "n": "QuietComfort Ultra Headphones (2nd Gen), Black",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 449,
    "q": "bose headphones"
   },
   {
    "b": "Samsung",
-   "n": "Galaxy S24 Ultra, 1TB",
+   "n": "Galaxy Z Fold8 Ultra, 256GB",
    "c": "Electronics",
-   "p": 1659.0,
+   "p": 2099.99,
    "q": "samsung galaxy"
   },
   {
@@ -10154,9 +10154,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy Tab S9 FE, 256GB",
+   "n": "Galaxy Tab S12+, 256GB",
    "c": "Electronics",
-   "p": 519.0,
+   "p": 1199.99,
    "q": "tablet computer"
   },
   {
@@ -10217,9 +10217,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy Tab S9 FE, 128GB",
+   "n": "Galaxy Tab S12 Ultra, 256GB",
    "c": "Electronics",
-   "p": 449.0,
+   "p": 1399.99,
    "q": "tablet computer"
   },
   {
@@ -10231,9 +10231,9 @@
   },
   {
    "b": "Apple",
-   "n": "iPad Air 11-inch, 256GB",
+   "n": "iPad Air 11-inch (M4), 256GB",
    "c": "Electronics",
-   "p": 699.0,
+   "p": 849,
    "q": "ipad"
   },
   {
@@ -10259,9 +10259,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "Redmi Note 13 Pro, 256GB",
+   "n": "Redmi Note 15 Pro 5G, 256GB",
    "c": "Electronics",
-   "p": 299.0,
+   "p": 299,
    "q": "xiaomi smartphone"
   },
   {
@@ -10322,9 +10322,9 @@
   },
   {
    "b": "Xiaomi",
-   "n": "POCO X6 Pro, 512GB",
+   "n": "POCO F8 Ultra, 512GB",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 799,
    "q": "xiaomi smartphone"
   },
   {
@@ -10343,16 +10343,16 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch OLED Model, White",
+   "n": "Pokémon Legends: Z-A",
    "c": "Electronics",
-   "p": 349.99,
-   "q": "nintendo switch"
+   "p": 59.99,
+   "q": "nintendo switch game"
   },
   {
    "b": "Google",
-   "n": "Pixel 9, 128GB",
+   "n": "Pixel 11, 128GB",
    "c": "Electronics",
-   "p": 799.0,
+   "p": 899,
    "q": "google pixel"
   },
   {
@@ -10364,9 +10364,9 @@
   },
   {
    "b": "Apple",
-   "n": "iPhone 16, 256GB",
+   "n": "iPhone 18 Pro Max, 256GB",
    "c": "Electronics",
-   "p": 899.0,
+   "p": 1299,
    "q": "iphone"
   },
   {
@@ -10406,10 +10406,10 @@
   },
   {
    "b": "Apple",
-   "n": "AirPods Max, Silver",
+   "n": "AirPods Pro 3 with Wrist Strap, (PRODUCT)RED",
    "c": "Electronics",
-   "p": 549.0,
-   "q": "airpods max"
+   "p": 269,
+   "q": "airpods"
   },
   {
    "b": "Yeti",
@@ -10441,16 +10441,16 @@
   },
   {
    "b": "Google",
-   "n": "Pixel 8a, 256GB",
+   "n": "Pixel 10a, 256GB",
    "c": "Electronics",
-   "p": 559.0,
+   "p": 599,
    "q": "google pixel"
   },
   {
    "b": "GoPro",
-   "n": "HERO12 Black Action Camera",
+   "n": "HERO13 Black Action Camera",
    "c": "Electronics",
-   "p": 349.0,
+   "p": 399.99,
    "q": "gopro"
   },
   {
@@ -10469,9 +10469,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch Lite, Turquoise",
+   "n": "Switch 2 + Switch Sports Resort Bundle",
    "c": "Electronics",
-   "p": 199.99,
+   "p": 529.99,
    "q": "nintendo switch"
   },
   {
@@ -10539,9 +10539,9 @@
   },
   {
    "b": "Apple",
-   "n": "iPhone 15, 256GB",
+   "n": "iPhone 17, 256GB",
    "c": "Electronics",
-   "p": 799.0,
+   "p": 899,
    "q": "iphone"
   },
   {
@@ -10588,9 +10588,9 @@
   },
   {
    "b": "Sony",
-   "n": "Alpha a7 IV Mirrorless Camera",
+   "n": "Alpha a7 V Mirrorless Camera",
    "c": "Electronics",
-   "p": 2499.0,
+   "p": 2899.99,
    "q": "mirrorless camera"
   },
   {
@@ -10616,9 +10616,9 @@
   },
   {
    "b": "Apple",
-   "n": "Apple Watch Series 10, 42mm",
+   "n": "Apple Watch Series 12, 42mm",
    "c": "Electronics",
-   "p": 399.0,
+   "p": 399,
    "q": "apple watch"
   },
   {
@@ -10658,9 +10658,9 @@
   },
   {
    "b": "ASUS",
-   "n": "ROG Strix Gaming Laptop",
+   "n": "ROG Zephyrus G16 (2026) Gaming Laptop",
    "c": "Electronics",
-   "p": 1299.0,
+   "p": 2499.99,
    "q": "gaming laptop"
   },
   {
@@ -10686,9 +10686,9 @@
   },
   {
    "b": "Lenovo",
-   "n": "IdeaPad Slim 3 15-inch Laptop",
+   "n": "IdeaPad Slim 5 Laptop",
    "c": "Electronics",
-   "p": 449.0,
+   "p": 649,
    "q": "laptop computer"
   },
   {
@@ -10714,9 +10714,9 @@
   },
   {
    "b": "Logitech",
-   "n": "MX Master 3S Wireless Mouse",
+   "n": "MX Master 4 Wireless Mouse",
    "c": "Electronics",
-   "p": 99.99,
+   "p": 119.99,
    "q": "computer mouse"
   },
   {
@@ -10735,23 +10735,23 @@
   },
   {
    "b": "Apple",
-   "n": "iPhone 15, 512GB",
+   "n": "iPhone 17, 512GB",
    "c": "Electronics",
-   "p": 999.0,
+   "p": 1099,
    "q": "iphone"
   },
   {
    "b": "Apple",
-   "n": "iPhone 15, 128GB",
+   "n": "iPhone 17e, 256GB",
    "c": "Electronics",
-   "p": 699.0,
+   "p": 699,
    "q": "iphone"
   },
   {
    "b": "Sony",
-   "n": "WH-1000XM5 Wireless Noise Cancelling Headphones, Silver",
+   "n": "WH-1000XM6 Wireless Noise Cancelling Headphones, Silver",
    "c": "Electronics",
-   "p": 399.0,
+   "p": 459.99,
    "q": "sony headphones"
   },
   {
@@ -10791,16 +10791,16 @@
   },
   {
    "b": "Samsung",
-   "n": "Galaxy S24, 128GB",
+   "n": "Galaxy S26+, 256GB",
    "c": "Electronics",
-   "p": 799.0,
+   "p": 1099.99,
    "q": "samsung galaxy"
   },
   {
    "b": "JBL",
-   "n": "Flip 6 Portable Speaker, Red",
+   "n": "Flip 7 Portable Speaker, Red",
    "c": "Electronics",
-   "p": 129.95,
+   "p": 149.95,
    "q": "bluetooth speaker"
   },
   {
@@ -10812,10 +10812,10 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch OLED Model, Neon Blue and Red",
+   "n": "Donkey Kong Bananza",
    "c": "Electronics",
-   "p": 349.99,
-   "q": "nintendo switch"
+   "p": 69.99,
+   "q": "nintendo switch game"
   },
   {
    "b": "Adidas",
@@ -10847,9 +10847,9 @@
   },
   {
    "b": "Apple",
-   "n": "AirPods 4 with Active Noise Cancellation",
+   "n": "AirPods 5 with Active Noise Cancellation",
    "c": "Electronics",
-   "p": 179.0,
+   "p": 149,
    "q": "airpods"
   },
   {
@@ -10910,23 +10910,23 @@
   },
   {
    "b": "Xiaomi",
-   "n": "Xiaomi 14T, 256GB",
+   "n": "Xiaomi 17T Pro, 256GB",
    "c": "Electronics",
-   "p": 649.0,
+   "p": 899,
    "q": "xiaomi smartphone"
   },
   {
    "b": "JBL",
-   "n": "Flip 6 Portable Speaker, Blue",
+   "n": "Flip 7 Portable Speaker, Blue",
    "c": "Electronics",
-   "p": 129.95,
+   "p": 149.95,
    "q": "bluetooth speaker"
   },
   {
    "b": "Google",
-   "n": "Pixel 9 Pro, 256GB",
+   "n": "Pixel 11 Pro Fold, 256GB",
    "c": "Electronics",
-   "p": 1099.0,
+   "p": 1899,
    "q": "google pixel"
   },
   {
@@ -10959,9 +10959,9 @@
   },
   {
    "b": "Apple",
-   "n": "Apple Watch SE, 44mm",
+   "n": "Apple Watch SE 3, 44mm",
    "c": "Electronics",
-   "p": 279.0,
+   "p": 279,
    "q": "apple watch"
   },
   {
@@ -11043,16 +11043,16 @@
   },
   {
    "b": "Samsung",
-   "n": "QLED Q60D 4K TV, 75 inch",
+   "n": "OLED S95H 4K Smart TV, 55 inch",
    "c": "Electronics",
-   "p": 999.0,
+   "p": 2499.99,
    "q": "television"
   },
   {
    "b": "Samsung",
-   "n": "QLED Q60D 4K TV, 65 inch",
+   "n": "Neo QLED QN80H 4K Smart TV, 55 inch",
    "c": "Electronics",
-   "p": 749.0,
+   "p": 1199.99,
    "q": "television"
   },
   {
@@ -11071,9 +11071,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Switch Pro Controller",
+   "n": "Switch 2 Pro Controller",
    "c": "Toys & Games",
-   "p": 69.99,
+   "p": 84.99,
    "q": "nintendo controller"
   },
   {
@@ -11085,9 +11085,9 @@
   },
   {
    "b": "Garmin",
-   "n": "Instinct 2 Rugged GPS Watch",
+   "n": "Instinct 3 AMOLED GPS Watch",
    "c": "Sports & Outdoors",
-   "p": 299.99,
+   "p": 449.99,
    "q": "gps watch"
   },
   {
@@ -11386,9 +11386,9 @@
   },
   {
    "b": "LG",
-   "n": "NanoCell 4K Smart TV, 55 inch",
+   "n": "QNED84B 4K Smart TV, 55 inch",
    "c": "Electronics",
-   "p": 479.0,
+   "p": 729.99,
    "q": "television"
   },
   {
@@ -11729,9 +11729,9 @@
   },
   {
    "b": "Sony",
-   "n": "ZV-E10 Vlogging Camera Kit",
+   "n": "ZV-E10 II Vlogging Camera Kit",
    "c": "Electronics",
-   "p": 699.99,
+   "p": 1099.99,
    "q": "mirrorless camera"
   },
   {
@@ -11834,9 +11834,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Mario Kart 8 Deluxe",
+   "n": "Mario Kart World",
    "c": "Toys & Games",
-   "p": 59.99,
+   "p": 79.99,
    "q": "nintendo switch game"
   },
   {
@@ -11869,9 +11869,9 @@
   },
   {
    "b": "Lenovo",
-   "n": "Yoga Slim 7 Laptop",
+   "n": "Yoga Pro 9i Gen 11 Aura Edition Laptop",
    "c": "Electronics",
-   "p": 1099.99,
+   "p": 2669.99,
    "q": "laptop computer"
   },
   {
@@ -12016,9 +12016,9 @@
   },
   {
    "b": "Dell",
-   "n": "Inspiron 15 Laptop",
+   "n": "XPS 14 (2026) Laptop",
    "c": "Electronics",
-   "p": 549.99,
+   "p": 1599.99,
    "q": "laptop computer"
   },
   {
@@ -12135,9 +12135,9 @@
   },
   {
    "b": "Nintendo",
-   "n": "Joy-Con Controller Pair",
+   "n": "Joy-Con 2 Controller Pair",
    "c": "Toys & Games",
-   "p": 79.99,
+   "p": 94.99,
    "q": "nintendo joy-con"
   },
   {
@@ -12247,9 +12247,9 @@
   },
   {
    "b": "Lenovo",
-   "n": "ThinkPad E14 Laptop",
+   "n": "ThinkPad X1 Carbon Gen 14 Laptop",
    "c": "Electronics",
-   "p": 799.0,
+   "p": 2199.99,
    "q": "laptop computer"
   },
   {
@@ -12478,9 +12478,9 @@
   },
   {
    "b": "Samsung",
-   "n": "Crystal UHD 4K Smart TV, 43 inch",
+   "n": "Crystal UHD U8000H 4K Smart TV, 43 inch",
    "c": "Electronics",
-   "p": 329.0,
+   "p": 249.99,
    "q": "television"
   },
   {
@@ -12590,9 +12590,9 @@
   },
   {
    "b": "LG",
-   "n": "OLED evo C4 4K Smart TV, 48 inch",
+   "n": "OLED evo C6 4K Smart TV, 48 inch",
    "c": "Electronics",
-   "p": 1299.0,
+   "p": 1599,
    "q": "television"
   },
   {
@@ -12604,9 +12604,9 @@
   },
   {
    "b": "Garmin",
-   "n": "Fenix 7 Solar GPS Watch",
+   "n": "fenix 8 AMOLED GPS Watch",
    "c": "Sports & Outdoors",
-   "p": 699.99,
+   "p": 999.99,
    "q": "gps watch"
   },
   {
@@ -12807,9 +12807,9 @@
   },
   {
    "b": "Garmin",
-   "n": "Venu 3 GPS Smartwatch",
+   "n": "Venu 4 GPS Smartwatch",
    "c": "Sports & Outdoors",
-   "p": 449.99,
+   "p": 549.99,
    "q": "smartwatch"
   },
   {
@@ -12842,9 +12842,9 @@
   },
   {
    "b": "Samsung",
-   "n": "QLED Q60D 4K TV, 55 inch",
+   "n": "OLED S90H 4K Smart TV, 42 inch",
    "c": "Electronics",
-   "p": 549.0,
+   "p": 1399.99,
    "q": "television"
   },
   {
@@ -12919,9 +12919,9 @@
   },
   {
    "b": "Bose",
-   "n": "QuietComfort Ultra Earbuds",
+   "n": "QuietComfort Ultra Earbuds (2nd Gen)",
    "c": "Electronics",
-   "p": 299.0,
+   "p": 299,
    "q": "wireless earbuds"
   },
   {
@@ -12989,9 +12989,9 @@
   },
   {
    "b": "LG",
-   "n": "NanoCell 4K Smart TV, 50 inch",
+   "n": "QNED75B 4K Smart TV, 43 inch",
    "c": "Electronics",
-   "p": 399.0,
+   "p": 349.99,
    "q": "television"
   },
   {
@@ -13024,9 +13024,9 @@
   },
   {
    "b": "LG",
-   "n": "OLED evo C4 4K Smart TV, 55 inch",
+   "n": "OLED evo C6 4K Smart TV, 55 inch",
    "c": "Electronics",
-   "p": 1499.0,
+   "p": 1999,
    "q": "television"
   },
   {
@@ -13080,9 +13080,9 @@
   },
   {
    "b": "HP",
-   "n": "Spectre x360 2-in-1 Laptop",
+   "n": "OmniBook Ultra 14 Laptop",
    "c": "Electronics",
-   "p": 1399.99,
+   "p": 1799,
    "q": "laptop computer"
   },
   {
@@ -13094,9 +13094,9 @@
   },
   {
    "b": "LG",
-   "n": "OLED evo C4 4K Smart TV, 65 inch",
+   "n": "OLED evo C6 4K Smart TV, 65 inch",
    "c": "Electronics",
-   "p": 2199.0,
+   "p": 2699,
    "q": "television"
   },
   {
@@ -13320,7 +13320,7 @@
    "b": "Sony",
    "n": "PlayStation Portal Remote Player",
    "c": "Electronics",
-   "p": 199.99,
+   "p": 249.99,
    "q": "playstation"
   },
   {
@@ -13353,9 +13353,9 @@
   },
   {
    "b": "LG",
-   "n": "NanoCell 4K Smart TV, 43 inch",
+   "n": "QNED74B 4K Smart TV, 43 inch",
    "c": "Electronics",
-   "p": 329.0,
+   "p": 329.99,
    "q": "television"
   },
   {
@@ -21414,6 +21414,153 @@
    "c": "Books & Office",
    "p": 24.99,
    "q": "monitor stand"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone 18 Pro, 512GB",
+   "c": "Electronics",
+   "p": 1399,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone 18 Pro, 1TB",
+   "c": "Electronics",
+   "p": 1799,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone 18 Pro Max, 512GB",
+   "c": "Electronics",
+   "p": 1499,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone 18 Pro Max, 1TB",
+   "c": "Electronics",
+   "p": 1899,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone Air, 256GB",
+   "c": "Electronics",
+   "p": 1099,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone Duo (foldable), 256GB",
+   "c": "Electronics",
+   "p": 1999,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone Duo (foldable), 512GB",
+   "c": "Electronics",
+   "p": 2199,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "iPhone 17e, 512GB",
+   "c": "Electronics",
+   "p": 899,
+   "q": "iphone"
+  },
+  {
+   "b": "Apple",
+   "n": "Mac mini (M6)",
+   "c": "Electronics",
+   "p": 899,
+   "q": "mac mini"
+  },
+  {
+   "b": "Apple",
+   "n": "HomePod mini 2",
+   "c": "Electronics",
+   "p": 149,
+   "q": "smart speaker"
+  },
+  {
+   "b": "Apple",
+   "n": "Apple Watch Ultra 4",
+   "c": "Electronics",
+   "p": 799,
+   "q": "apple watch"
+  },
+  {
+   "b": "Google",
+   "n": "Pixel Tag Bluetooth Tracker",
+   "c": "Electronics",
+   "p": 29,
+   "q": "bluetooth tracker"
+  },
+  {
+   "b": "Samsung",
+   "n": "Galaxy Buds4",
+   "c": "Electronics",
+   "p": 179.99,
+   "q": "wireless earbuds"
+  },
+  {
+   "b": "Sony",
+   "n": "PlayStation 5 Pro Console",
+   "c": "Electronics",
+   "p": 899.99,
+   "q": "playstation 5"
+  },
+  {
+   "b": "Microsoft",
+   "n": "Xbox Series X Console, Digital Edition",
+   "c": "Electronics",
+   "p": 749.99,
+   "q": "xbox"
+  },
+  {
+   "b": "LG",
+   "n": "OLED evo G6 4K Smart TV, 55 inch",
+   "c": "Electronics",
+   "p": 2499,
+   "q": "television"
+  },
+  {
+   "b": "Bose",
+   "n": "QuietComfort Headphones (2nd Gen)",
+   "c": "Electronics",
+   "p": 359,
+   "q": "bose headphones"
+  },
+  {
+   "b": "Garmin",
+   "n": "Forerunner 970 GPS Running Watch",
+   "c": "Electronics",
+   "p": 749.99,
+   "q": "gps watch"
+  },
+  {
+   "b": "DJI",
+   "n": "Osmo Action 6 Action Camera",
+   "c": "Electronics",
+   "p": 446,
+   "q": "action camera"
+  },
+  {
+   "b": "DJI",
+   "n": "Osmo Pocket 3 Creator Combo",
+   "c": "Electronics",
+   "p": 479,
+   "q": "gimbal camera"
+  },
+  {
+   "b": "Xiaomi",
+   "n": "Xiaomi 17T, 256GB",
+   "c": "Electronics",
+   "p": 749,
+   "q": "xiaomi smartphone"
   }
  ]
 }
