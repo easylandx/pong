@@ -1,17 +1,32 @@
 {
-  "id": "./",
+  "id": "/pong/",
   "name": "PongMart",
   "short_name": "PongMart",
   "description": "PongMart: online shopping for everything you need.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/pong/",
+  "scope": "/pong/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#131921",
   "theme_color": "#131921",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

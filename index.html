@@ -5,9 +5,9 @@
 <meta name="description" content="PongMart: online shopping for everything you need, delivered to your door.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PongMart"><meta property="og:title" content="PongMart: Online Shopping">
 <meta property="og:description" content="Everything you need, delivered to your door.">
-<meta property="og:image" content="https://easylandx.github.io/pongmart/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://easylandx.github.io/pongmart/og.png">
-<link rel="manifest" href="pongmart.webmanifest">
+<meta property="og:image" content="https://easylandx.github.io/pong/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://easylandx.github.io/pong/og.png">
+<link rel="manifest" href="/pong/pongmart.webmanifest">
 <meta name="theme-color" content="#131921">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PongMart"><meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -305,7 +305,7 @@ function shareWA(id){const p=find(id);if(!p)return;ga('share',{method:'whatsapp'
 function openShared(){const id=new URLSearchParams(location.search).get('p');if(id!==null&&find(id)){setTimeout(()=>{openP(+id);cpNo()},300);history.replaceState(null,'',location.pathname)}}
 
 /* ---- PWA: service worker + discreet install button ---- */
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('pongmart-sw.js',{scope:'./'}).catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/pong/pongmart-sw.js',{scope:'/pong/',updateViaCache:'none'}).catch(()=>{}));
 let dip=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone())$('#inst').classList.add('on')});
