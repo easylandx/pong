@@ -166,25 +166,37 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
 const mk=(id,b,n,c,p,q,d,img)=>{const off=[0,0,10,15,20,25][id*7%6];return{id,b,n,c,p:+p,q,d,img,pr:id*5%7!=0,off,was:off?Math.round(p/(1-off/100))-.01:0,r:(3.9+(id*7%11)/10).toFixed(1),rv:120+id*2371%14000,bt:[50,100,200,500,1000][id%5]}};
 let P=[];
 /* Catalog lives in products.json (edit that file, not this one). Cached in the browser so it also works offline. */
-async function loadCatalog(){let j=null;try{const r=await fetch('products.json?v='+Math.floor(Date.now()/36e5),{cache:'no-cache'});if(r.ok){j=await r.json();put('pmcat',j)}}catch(e){}
+async function loadCatalog(){let j=null;try{const r=await fetch('products.json?v='+Math.floor(Date.now()/36e5),{cache:'no-cache'});if(r.ok){j=await r.json()}}catch(e){}
  if(!j){/* offline or opened from the desktop (file://): use the saved copy or the one embedded in this file, whichever has more products */
   let em=null;try{em=JSON.parse($('#pmdata').textContent)}catch(e){}const ca=load('pmcat',null);j=(ca&&(!em||ca.products.length>em.products.length))?ca:em}
  if(!j||!j.products?.length){$('#main').innerHTML=`<div class="pnl"><h2>${T('Catalog not found')}</h2>${T('Put <b>products.json</b> next to index.html.')}</div>`;return false}
  P=j.products.map((x,i)=>mk(i,x.b,x.n,x.c,x.p,x.q,x.d,x.img));const have=new Set(P.map(p=>p.n));S.extra=S.extra.filter(p=>!have.has(p.n));
  /* AI-made products now use ids from 100000 up, so they can never clash with the catalog */
- {const mp={};S.extra.forEach(p=>{if(p.id<100000){const n=Math.max(99999,...S.extra.map(x=>x.id))+1;mp[p.id]=n;p.id=n}});if(Object.keys(mp).length){const c={};Object.entries(S.cart).forEach(([k,v])=>c[mp[k]??k]=v);S.cart=c;S.orders.forEach(o=>o.items=o.items.map(([i,q])=>[mp[i]??i,q]));S.viewed=(S.viewed||[]).map(i=>mp[i]??i);put('pm1',S)}}
+ {const mp={};S.extra.forEach(p=>{if(p.id<100000){const n=Math.max(99999,...S.extra.map(x=>x.id))+1;mp[p.id]=n;p.id=n}});if(Object.keys(mp).length){const c={};Object.entries(S.cart).forEach(([k,v])=>c[mp[k]??k]=v);S.cart=c;S.orders.forEach(o=>o.items=o.items.map(([i,q])=>[mp[i]??i,q]));S.viewed=(S.viewed||[]).map(i=>mp[i]??i);save()}}
  syncCart();
  return true}
 /* Product ids are positions in the catalog, so remember each basket item by name too */
 function syncCart(){const ref=S.ref||{},c={},park={},put1=(p,q)=>c[p.id]=(c[p.id]||0)+q;for(const[n,q]of Object.entries(S.parked||{})){const p=ALL().find(x=>x.n==n);p?put1(p,q):park[n]=q}for(const[i,q]of Object.entries(S.cart)){let p=find(i);if(ref[i]&&(!p||p.n!=ref[i]))p=ALL().find(x=>x.n==ref[i]);if(p)put1(p,q);else if(ref[i])park[ref[i]]=q}S.cart=c;S.parked=park;save()}
-function save(){const r={};for(const i in S.cart){const p=find(i);if(p)r[i]=p.n}S.ref=r;S.savedAt=Date.now();SAVED=put('pm1',S)}
-let SAVED=true;
+function save(){const r={};for(const i in S.cart){const p=find(i);if(p)r[i]=p.n}S.ref=r;S.savedAt=Date.now();keep()}
+let SAVED=true,SAVE_ERR='';
+/* Saved twice: localStorage (small, shared by every page on this address) and IndexedDB (large). */
+let DB=null;const db=()=>DB||(DB=new Promise((ok,no)=>{const r=indexedDB.open('pongmart',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const idb=(mode,fn)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}));
+const BC=(()=>{try{return new BroadcastChannel('pongmart')}catch(e){return null}})();
+function keep(){const copy=JSON.parse(JSON.stringify(S)),ls=put('pm1',copy);const done=db_=>{const v=ls||db_;if(v!=SAVED){SAVED=v;spendH()}};
+ try{idb('readwrite',o=>o.put(copy,'pm1')).then(()=>done(true),e=>{SAVE_ERR=e&&e.name||SAVE_ERR;done(false)})}catch(e){done(false)}
+ if(ls)SAVED=true;try{BC&&BC.postMessage(copy)}catch(e){}}
+/* on opening, use whichever copy is newer */
+async function restore(){try{localStorage.removeItem('pmcat')}catch(e){}
+ try{const c=await Promise.race([idb('readonly',o=>o.get('pm1')),new Promise(r=>setTimeout(r,2000))]);if(c&&(c.savedAt||0)>(S.savedAt||0)){S=c;BOOT=JSON.parse(JSON.stringify(c))}}catch(e){}}
+function adopt(n){if(!n||(n.savedAt||0)<(S.savedAt||0))return;S=n;$('#cn').textContent=cnt();spendH();if(VIEW!='shop'&&P.length){({cart,orders,track})[VIEW]();hydrate()}}
+if(BC)BC.onmessage=e=>adopt(e.data);
 /* Another tab or the installed app saved: take its data so this one never overwrites it with old data */
-addEventListener('storage',e=>{if(e.key!='pm1'||!e.newValue)return;S=JSON.parse(e.newValue);$('#cn').textContent=cnt();spendH();if(VIEW!='shop'&&P.length){({cart,orders,track})[VIEW]();hydrate()}});
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{const w=()=>localStorage.setItem(k,JSON.stringify(v));try{w()}catch(e){try{if(k!='pm1')return false;localStorage.removeItem('pmimg');localStorage.removeItem('pmcat');w()}catch(x){return false}}return true};
+addEventListener('storage',e=>{if(e.key=='pm1'&&e.newValue)adopt(JSON.parse(e.newValue))});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{const w=()=>localStorage.setItem(k,JSON.stringify(v));try{w()}catch(e){try{if(k!='pm1')return false;localStorage.removeItem('pmimg');localStorage.removeItem('pmcat');w()}catch(x){SAVE_ERR=x.name;return false}}return true};
 const now=Date.now(),day=864e5;
 /* what the browser had kept when the page opened, shown on Your Orders */
-const BOOT=load('pm1',null);
+let BOOT=load('pm1',null);
 const bootInfo=()=>(BOOT?`${T('Found at startup:')} ${T('Orders')} ${BOOT.orders.length}, ${T('items')} ${Object.values(BOOT.cart).reduce((a,b)=>a+b,0)}${BOOT.savedAt?' · '+fd(BOOT.savedAt)+' '+tm(BOOT.savedAt):''}`:T('Nothing saved was found at startup.'))+' · '+esc(location.protocol+'//…/'+location.pathname.split('/').pop());
 let S=load('pm1',{cart:{},ai:0,pi:0,extra:[],rvs:{},addrs:[{n:'Alex Imaginary',s:'42 Unicorn Lane, Apt 9',c:'Dreamville, 00001, Fantasia'},{n:'Sam Sprinkles',s:'7 Rainbow Road',c:'Cloud City, 12345, Fantasia'}],
  orders:[{id:'114-4021877-0420',t:now-9*day,eta:now-6*day,items:[[0,1],[16,2]],tot:149.4,a:'Alex Imaginary, 42 Unicorn Lane',pay:'Visa ending in 4242'},{id:'114-9930214-9913',t:now-4*day,eta:now-1*day,items:[[20,1]],tot:70.1,a:'Alex Imaginary, 42 Unicorn Lane',pay:'Pong Gift Card'}]});
@@ -254,10 +266,10 @@ async function more(){const b=$('#mb'),c=CAT=='All'?CATS().slice(1)[Math.floor(M
 function exportCat(){const out=ALL().map(p=>{const o={b:p.b,n:p.n,c:p.c,p:p.p,q:p.q};if(p.d)o.d=p.d;if(p.img||IC[p.q])o.img=p.img||IC[p.q];return o});
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,products:out},null,1)],{type:'application/json'}));a.download='products.json';a.click();toast(out.length+' '+T('products exported (photo links included)'))}
 function add(id,q=1){S.cart[id]=(S.cart[id]||0)+q;{const x=find(id);ga('add_to_cart',{currency:'USD',value:x?+(x.p*q).toFixed(2):0,items:[{item_id:String(id),item_name:x?x.n.slice(0,80):'',item_brand:x?x.b:'',item_category:x?x.c:'',price:x?x.p:0,quantity:q}]})}upd();toast(T('Added to cart:')+' '+find(id).b+' '+find(id).n.slice(0,30)+'…')}
-function openP(id){const p=find(id),rv=S.rvs[id];if(p)ga('view_item',{currency:'USD',value:p.p,items:[{item_id:String(p.id),item_name:p.n.slice(0,80),item_brand:p.b,item_category:p.c,price:p.p}]});S.viewed=[+id,...(S.viewed||[]).filter(x=>x!=+id)].slice(0,12);put('pm1',S);$('#mod').innerHTML=`<button class="x" onclick="closeP()">×</button>${im(p)}<div><h2><b>${esc(p.b)}</b> ${esc(p.n)}</h2><div class="st">${stars(p.r)} <small>${p.r} · ${(+p.rv).toLocaleString(LOC())} ${T('ratings')}</small></div><hr>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><div class="green" style="font-size:18px">${T('In Stock')}</div><ul>${(p.d||['Brand-new, sealed in original packaging','30-day free returns','Ships from PongMart warehouse','2-year imaginary warranty']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" onclick="add(${p.id});closeP()">${T('Add to cart')}</button> <button class="btn btn2" onclick="add(${p.id});closeP();go('cart')">${T('Buy Now')}</button> <button class="btn wa" onclick="shareWA(${p.id})">${WAI}${T('Share on WhatsApp')}</button>
+function openP(id){const p=find(id),rv=S.rvs[id];if(p)ga('view_item',{currency:'USD',value:p.p,items:[{item_id:String(p.id),item_name:p.n.slice(0,80),item_brand:p.b,item_category:p.c,price:p.p}]});S.viewed=[+id,...(S.viewed||[]).filter(x=>x!=+id)].slice(0,12);save();$('#mod').innerHTML=`<button class="x" onclick="closeP()">×</button>${im(p)}<div><h2><b>${esc(p.b)}</b> ${esc(p.n)}</h2><div class="st">${stars(p.r)} <small>${p.r} · ${(+p.rv).toLocaleString(LOC())} ${T('ratings')}</small></div><hr>${p.off?`<span class="dl">-${p.off}%</span>`:''}${price(p.p)}<div class="dv">${pmb(p)} <b>${dd(1+p.id%3)}</b></div><div class="green" style="font-size:18px">${T('In Stock')}</div><ul>${(p.d||['Brand-new, sealed in original packaging','30-day free returns','Ships from PongMart warehouse','2-year imaginary warranty']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" onclick="add(${p.id});closeP()">${T('Add to cart')}</button> <button class="btn btn2" onclick="add(${p.id});closeP();go('cart')">${T('Buy Now')}</button> <button class="btn wa" onclick="shareWA(${p.id})">${WAI}${T('Share on WhatsApp')}</button>
  <h3>${T('Customer reviews')}</h3><div id="rv">${rv?rvh(rv):`<button class="btn" onclick="rev(${p.id})">${T('✨ Generate reviews with AI')}</button>`}</div></div>`;$('#ov').classList.add('on');hydrate()}
 const rvh=r=>r.map(x=>`<div class="rv"><b>${esc(x.name)}</b><div class="st">${stars(x.stars)} <b style="color:var(--txt);letter-spacing:0">${esc(x.title)}</b></div>${esc(x.text)}</div>`).join('');
-async function rev(id){const p=find(id);$('#rv').textContent=T('Writing reviews…');const j=await api('/reviews',{title:p.b+' '+p.n,lang:'en'});if(j?.reviews){S.rvs[id]=j.reviews;put('pm1',S);$('#rv').innerHTML=rvh(j.reviews)}else $('#rv').innerHTML=`<button class="btn" onclick="rev(${id})">${T('✨ Generate reviews with AI')}</button>`}
+async function rev(id){const p=find(id);$('#rv').textContent=T('Writing reviews…');const j=await api('/reviews',{title:p.b+' '+p.n,lang:'en'});if(j?.reviews){S.rvs[id]=j.reviews;save();$('#rv').innerHTML=rvh(j.reviews)}else $('#rv').innerHTML=`<button class="btn" onclick="rev(${id})">${T('✨ Generate reviews with AI')}</button>`}
 function closeP(){$('#ov').classList.remove('on')}
 function qty(id,v){v=+v;if(v<=0)delete S.cart[id];else S.cart[id]=v;go('cart')}
 function calc(){let sub=0;for(const i in S.cart)sub+=find(i).p*S.cart[i];const disc=S.coupon?+(sub*.15).toFixed(2):0,net=sub-disc,ship=sub==0||sub>=35?0:4.99,tax=net*.1;return{sub,disc,ship,tax,tot:net+ship+tax}}
@@ -283,7 +295,7 @@ function spendH(){const el=$('#spend');if(!el)return;const mine=S.orders.filter(
  [...mine].sort((x,y)=>y.t-x.t).forEach(o=>{const k=fd(o.t);days.has(k)||days.set(k,[]);days.get(k).push(o)});
  const it=(k,v,f)=>`<div class="hl" onclick="${f}"><span>${k}</span><b>${v}</b></div>`,hist="$('#spend').classList.toggle('on')";
  el.innerHTML=it(T('This session'),money(sum(mine.filter(o=>o.t>=SESSION))),hist)+it(T('Total spent')+' ▾',(SAVED?'':'⚠ ')+money(sum(mine)),hist)+it(T('Orders'),mine.length,"go('orders')")+it(T('Not ordered'),cnt()+' · '+money(calc().sub),"go('cart')")+
- `<div class="spm"><b>${T('Spending by date')}</b><div class="rc" style="margin:6px 0">${days.size?[...days].slice(0,5).map(([d,L])=>row(d+' ('+L.length+')',money(sum(L)))).join(''):T('No orders yet.')}</div><span class="lk" onclick="$('#spend').classList.remove('on');go('orders')">${T('See full order history')}</span><div style="margin-top:6px;font-size:12px;color:${SAVED?'#007600':'#B12704'}">${SAVED?'✓ '+T('Your history is saved in this browser only.'):'⚠ '+T('This browser is not saving your data.')}</div></div>`}
+ `<div class="spm"><b>${T('Spending by date')}</b><div class="rc" style="margin:6px 0">${days.size?[...days].slice(0,5).map(([d,L])=>row(d+' ('+L.length+')',money(sum(L)))).join(''):T('No orders yet.')}</div><span class="lk" onclick="$('#spend').classList.remove('on');go('orders')">${T('See full order history')}</span><div style="margin-top:6px;font-size:12px;color:${SAVED?'#007600':'#B12704'}">${SAVED?'✓ '+T('Your history is saved in this browser only.'):'⚠ '+T('This browser is not saving your data.')+' '+esc(SAVE_ERR)}</div></div>`}
 addEventListener('click',e=>{if(!e.composedPath().includes($('#spend')))$('#spend').classList.remove('on')});
 function orders(){const all=[...S.orders].sort((x,y)=>y.t-x.t),mine=all.filter(o=>!SAMPLE.includes(o.id)),sum=L=>L.reduce((a,o)=>a+cents(o.tot),0)/100,c=calc(),days=new Map();
  all.forEach(o=>{const k=new Date(o.t).toDateString();days.has(k)||days.set(k,[]);days.get(k).push(o)});
@@ -399,5 +411,5 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#hp').classList.contains('
 
 
 applyStatic();
-loadCatalog().then(ok=>{if(ok){go('shop');openShared()}});
+restore().then(loadCatalog).then(ok=>{if(ok){go('shop');openShared()}});
 </script></body></html>
